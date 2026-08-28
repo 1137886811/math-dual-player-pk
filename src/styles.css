@@ -362,7 +362,8 @@ button:disabled {
   background: #0f1b2eeb;
   border-bottom: 1px solid var(--line);
   position: relative;
-  z-index: 2;
+  /* Keep the pause overlay below the header so “继续” stays visible and clickable. */
+  z-index: 20;
 }
 
 .header-brand,
