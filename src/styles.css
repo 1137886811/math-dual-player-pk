@@ -24,12 +24,14 @@
 html,
 body,
 #root {
+  width: 100%;
   min-height: 100%;
   margin: 0;
 }
 
 body {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--page);
 }
 
@@ -96,6 +98,8 @@ button:disabled {
 /* Setup */
 
 .setup-screen {
+  width: 100%;
+  min-height: 100vh;
   min-height: 100dvh;
   padding: clamp(26px, 5vh, 64px) clamp(18px, 5vw, 90px) 24px;
   display: flex;
@@ -341,10 +345,11 @@ button:disabled {
 
 .game-page {
   width: 100%;
-  height: 100dvh;
+  min-height: 100vh;
   min-height: 650px;
-  overflow: hidden;
+  min-height: 100dvh;
   overflow-x: hidden;
+  overflow-y: visible;
 }
 
 .game-header {
@@ -498,8 +503,8 @@ button:disabled {
 }
 
 .battle-layout {
-  height: calc(100dvh - 80px);
-  min-height: 0;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
   padding: 14px;
   display: grid;
   grid-template-columns: minmax(220px, 0.88fr) minmax(420px, 1.7fr) minmax(220px, 0.88fr);
@@ -1629,7 +1634,8 @@ button:disabled {
   }
 
   .battle-layout {
-    height: calc(100dvh - 68px);
+    min-height: calc(100vh - 68px);
+    min-height: calc(100dvh - 68px);
     padding: 8px;
   }
 
