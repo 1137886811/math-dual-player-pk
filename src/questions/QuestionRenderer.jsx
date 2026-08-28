@@ -1,6 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { QUESTION_TYPE_META } from "./questionBank.js";
 
+const NUMERIC_KEYBOARD_KEYS = [
+  { label: "7", value: "7" },
+  { label: "8", value: "8" },
+  { label: "9", value: "9" },
+  { label: "⌫", action: "backspace", className: "keyboard-action" },
+  { label: "4", value: "4" },
+  { label: "5", value: "5" },
+  { label: "6", value: "6" },
+  { label: "清空", action: "clear", className: "keyboard-action" },
+  { label: "1", value: "1" },
+  { label: "2", value: "2" },
+  { label: "3", value: "3" },
+  { label: "−", value: "-" },
+  { label: "0", value: "0", className: "keyboard-zero" },
+  { label: ".", value: "." },
+  { label: "÷", value: "/" },
+];
+
 function chartPoint(x, y) {
   return `${20 + ((x + 3) / 6) * 220},${150 - ((y + 4) / 8) * 120}`;
 }
@@ -157,11 +175,36 @@ export function QuestionVisual({ question }) {
 
 function NumericControls({ question, onSubmit, disabled, answerRecord }) {
   const [draft, setDraft] = useState("");
-  useEffect(() => setDraft(""), [question.id]);
+  const [keyboardOpen, setKeyboardOpen] = useState(true);
+  useEffect(() => {
+    setDraft("");
+    setKeyboardOpen(true);
+  }, [question.id]);
+
+  const canSubmit = Boolean(draft.trim()) && !/^[-./]+$/.test(draft.trim());
+
+  const submitDraft = () => {
+    if (canSubmit && !disabled) onSubmit(draft.trim());
+  };
 
   const submit = (event) => {
     event.preventDefault();
-    if (draft.trim() && !disabled) onSubmit(draft.trim());
+    submitDraft();
+  };
+
+  const pressKey = (key) => {
+    if (disabled) return;
+    setDraft((current) => {
+      if (key.action === "backspace") return current.slice(0, -1);
+      if (key.action === "clear") return "";
+      if (key.value === "-") return current.startsWith("-") ? current.slice(1) : `-${current}`;
+      if (key.value === "/") return current && !current.endsWith("/") && !current.includes("/") ? `${current}/` : current;
+      if (key.value === ".") {
+        const lastPart = current.split("/").pop() ?? "";
+        return lastPart.includes(".") ? current : `${current}.`;
+      }
+      return `${current}${key.value}`;
+    });
   };
 
   return (
@@ -169,14 +212,42 @@ function NumericControls({ question, onSubmit, disabled, answerRecord }) {
       <label>
         {question.inputLabel ?? "答案 ="}
         <input
-          inputMode="decimal"
+          inputMode="none"
           value={answerRecord ? answerRecord.answerLabel : draft}
           onChange={(event) => setDraft(event.target.value)}
+          onFocus={() => setKeyboardOpen(true)}
           disabled={disabled}
           aria-label="输入答案"
         />
       </label>
-      <button type="submit" disabled={disabled || !draft.trim()}>{disabled ? "已提交" : "提交"}</button>
+      <div className="virtual-keyboard-heading">
+        <span>数学虚拟键盘</span>
+        <button
+          type="button"
+          className="keyboard-toggle"
+          onClick={() => setKeyboardOpen((open) => !open)}
+          aria-expanded={keyboardOpen}
+        >
+          {keyboardOpen ? "⌃ 收起" : "⌄ 打开"}
+        </button>
+      </div>
+      {keyboardOpen && (
+        <div className="virtual-keyboard" aria-label="数学虚拟键盘">
+          {NUMERIC_KEYBOARD_KEYS.map((key) => (
+            <button
+              key={key.label}
+              type="button"
+              className={`virtual-key ${key.className ?? ""}`}
+              onClick={() => pressKey(key)}
+              disabled={disabled}
+              aria-label={key.action === "backspace" ? "退格" : key.action === "clear" ? "清空" : key.label}
+            >
+              {key.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <button type="submit" disabled={disabled || !canSubmit}>{disabled ? "已提交" : "提交答案"}</button>
     </form>
   );
 }

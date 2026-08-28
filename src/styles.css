@@ -478,7 +478,7 @@ button:disabled {
 .result-actions button,
 .ordering-actions button,
 .number-line-answer button,
-.numeric-controls button {
+.numeric-controls > button {
   color: #dce9f8;
   background: #1c2c46;
   border: 1px solid #3b5674;
@@ -493,7 +493,7 @@ button:disabled {
 .result-actions button:hover,
 .ordering-actions button:hover:not(:disabled),
 .number-line-answer button:hover:not(:disabled),
-.numeric-controls button:hover:not(:disabled) {
+.numeric-controls > button:hover:not(:disabled) {
   border-color: var(--cyan);
 }
 
@@ -791,7 +791,81 @@ button:disabled {
   box-shadow: 0 0 0 3px #4ed8e526;
 }
 
-.numeric-controls button,
+.numeric-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.virtual-keyboard-heading {
+  min-height: 28px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.keyboard-toggle {
+  padding: 4px 8px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid #3b5674;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.keyboard-toggle:hover:not(:disabled),
+.keyboard-toggle:focus-visible {
+  color: var(--text);
+  border-color: var(--cyan);
+}
+
+.virtual-keyboard {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  background: #0b1628;
+  border: 1px solid #2c4563;
+  border-radius: 9px;
+}
+
+.virtual-key {
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px;
+  color: #e8f4ff;
+  background: #1b304d;
+  border: 1px solid #456486;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.virtual-key:hover:not(:disabled),
+.virtual-key:focus-visible {
+  color: #071526;
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.virtual-key.keyboard-action {
+  color: var(--amber);
+  background: #2b2d38;
+}
+
+.virtual-key.keyboard-zero {
+  grid-column: span 2;
+}
+
+.numeric-controls > button,
 .number-line-answer > button {
   width: 100%;
   margin-top: 10px;
@@ -1749,7 +1823,27 @@ button:disabled {
     font-size: 20px;
   }
 
-  .numeric-controls button,
+  .virtual-keyboard-heading {
+    min-height: 34px;
+    font-size: 14px;
+  }
+
+  .keyboard-toggle {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .virtual-keyboard {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .virtual-key {
+    min-height: 54px;
+    font-size: 20px;
+  }
+
+  .numeric-controls > button,
   .number-line-answer > button {
     min-height: 58px;
     margin-top: 14px;
