@@ -29,6 +29,10 @@ function shuffle(items, random = Math.random) {
   return result;
 }
 
+function isTargetItem(item, target) {
+  return typeof item?.value === "number" && item.value === target;
+}
+
 function deal(remaining, active) {
   const nextActive = [...active];
   const nextRemaining = [...remaining];
@@ -102,7 +106,8 @@ function resolveItem(game, side, itemId, timestamp) {
   const item = ITEM_MAP.get(itemId);
   if (!item) return game;
 
-  const scoreChange = applyScore(player, item.isCorrect, game.settings);
+  const isCorrect = isTargetItem(item, game.settings.target);
+  const scoreChange = applyScore(player, isCorrect, game.settings);
   const nextPlayer = {
     ...player,
     ...scoreChange,
@@ -112,7 +117,9 @@ function resolveItem(game, side, itemId, timestamp) {
       {
         itemId,
         label: item.label,
-        isCorrect: item.isCorrect,
+        isCorrect,
+        value: item.value,
+        topic: item.topic,
         answeredAtMs:
           timestamp - game.startedAt + game.elapsedBeforePause,
         deltaScore: scoreChange.deltaScore,
@@ -175,21 +182,30 @@ function ReviewPanel({ game, onClose }) {
         <div className="review-grid">
           <article>
             <h2>题目答案</h2>
-            {ITEMS.map((item) => (
-              <p className={item.isCorrect ? "yes" : "no"} key={item.id}>
-                {item.isCorrect ? "✓" : "✕"} {item.label}{" "}
-                {!answeredItems.has(item.id) && <small>未作答</small>}
-              </p>
-            ))}
+            {ITEMS.map((item) => {
+              const isCorrect = isTargetItem(item, game.settings.target);
+              return (
+                <p className={isCorrect ? "yes" : "no"} key={item.id}>
+                  {isCorrect ? "✓" : "✕"} {item.label}{" "}
+                  {!answeredItems.has(item.id) && <small>未作答</small>}
+                  <small> · {item.topic}</small>
+                </p>
+              );
+            })}
           </article>
           {SIDES.map((side) => (
             <article key={side}>
               <h2>{game.settings[`${side}Name`]}作答结果</h2>
               {game.players[side].answerLog.map((log) => (
-                <p className={log.isCorrect ? "yes" : "no"} key={`${log.itemId}-${log.answeredAtMs}`}>
+                <p
+                  className={log.isCorrect ? "yes" : "no"}
+                  key={`${log.itemId}-${log.answeredAtMs}`}
+                >
                   {log.isCorrect ? "✓" : "✕"} {log.label}{" "}
                   <b>{log.deltaScore > 0 ? "+" : ""}{log.deltaScore}</b>{" "}
-                  <small>{(log.answeredAtMs / 1000).toFixed(1)}秒</small>
+                  <small>
+                    {(log.answeredAtMs / 1000).toFixed(1)}秒 · {log.topic}
+                  </small>
                 </p>
               ))}
             </article>
@@ -208,10 +224,10 @@ function Countdown({ value }) {
   );
 }
 
-function AnswerCard({ item, locked, onResolve }) {
+function AnswerCard({ item, locked, isCorrect, onResolve }) {
   return (
     <button
-      className={`answer-card ${locked ? (item.isCorrect ? "correct" : "wrong") : ""}`}
+      className={`answer-card ${locked ? (isCorrect ? "correct" : "wrong") : ""}`}
       disabled={locked}
       onPointerDown={(event) => {
         event.preventDefault();
@@ -219,7 +235,7 @@ function AnswerCard({ item, locked, onResolve }) {
       }}
     >
       <span>{item.label}</span>
-      {locked && <b>{item.isCorrect ? "✓" : "✕"}</b>}
+      {locked && <b>{isCorrect ? "✓" : "✕"}</b>}
     </button>
   );
 }
@@ -247,7 +263,7 @@ function ScoreBadge({ name, score, combo, tone }) {
   );
 }
 
-function Arena({ side, name, player, showCombo, onResolve }) {
+function Arena({ side, name, player, target, showCombo, onResolve }) {
   const tone = side === "left" ? "red" : "blue";
 
   return (
@@ -266,6 +282,7 @@ function Arena({ side, name, player, showCombo, onResolve }) {
             <AnswerCard
               item={item}
               locked={player.lockedIds.includes(itemId)}
+              isCorrect={isTargetItem(item, target)}
               onResolve={onResolve}
               key={itemId}
             />
@@ -510,7 +527,7 @@ export default function App() {
     <main className="game-shell">
       <header>
         <div className="banner">
-          {GAME_DATA.meta.prompt.replace("-24", String(settings.target))}
+          {GAME_DATA.meta.prompt.replace("{target}", String(settings.target))}
         </div>
         <Timer remaining={remaining} />
         <Controls
@@ -526,6 +543,7 @@ export default function App() {
           side="left"
           name={settings.leftName}
           player={game.players.left}
+          target={settings.target}
           showCombo={settings.showCombo}
           onResolve={(itemId) => resolveAnswer("left", itemId)}
         />
@@ -534,6 +552,7 @@ export default function App() {
           side="right"
           name={settings.rightName}
           player={game.players.right}
+          target={settings.target}
           showCombo={settings.showCombo}
           onResolve={(itemId) => resolveAnswer("right", itemId)}
         />
