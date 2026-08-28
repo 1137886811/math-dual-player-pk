@@ -42,8 +42,15 @@ export default function App() {
     return undefined;
   }, [game.phase, game.readyCount, game.roundIndex]);
 
-  const startMatch = () => dispatch({ type: "START_MATCH", settings });
-  const returnToSetup = () => dispatch({ type: "RETURN_SETUP", settings });
+  const resetScrollPosition = () => window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  const startMatch = () => {
+    resetScrollPosition();
+    dispatch({ type: "START_MATCH", settings });
+  };
+  const returnToSetup = () => {
+    resetScrollPosition();
+    dispatch({ type: "RETURN_SETUP", settings });
+  };
 
   if (game.phase === "SETUP") {
     return <SetupScreen settings={settings} onChange={setSettings} onStart={startMatch} />;

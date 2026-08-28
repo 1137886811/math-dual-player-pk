@@ -766,12 +766,6 @@ button:disabled {
   color: var(--red);
 }
 
-.numeric-controls,
-.number-line-answer,
-.ordering-controls {
-  width: 100%;
-}
-
 .numeric-controls label {
   display: flex;
   align-items: center;
@@ -1592,6 +1586,284 @@ button:disabled {
   color: #667c96;
   text-align: center;
   font-size: 10px;
+}
+
+/* Give large classroom displays enough type and control size to use the available space. */
+@media (min-width: 1280px) and (min-height: 820px) {
+  .game-header {
+    height: 90px;
+    padding: 14px 28px;
+    grid-template-columns: 260px minmax(0, 1fr) auto auto;
+    gap: 24px;
+  }
+
+  .header-brand {
+    gap: 11px;
+  }
+
+  .header-brand strong {
+    font-size: 14px;
+  }
+
+  .header-brand small {
+    font-size: 12px;
+  }
+
+  .round-line {
+    gap: 16px;
+    font-size: 17px;
+  }
+
+  .round-pill {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .header-round-info > small {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+
+  .header-timer {
+    min-width: 118px;
+    padding: 10px 14px;
+  }
+
+  .header-timer strong {
+    font-size: 25px;
+  }
+
+  .header-actions button {
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+
+  .battle-layout {
+    min-height: calc(100vh - 90px);
+    min-height: calc(100dvh - 90px);
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .player-panel,
+  .question-arena {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .player-avatar {
+    width: 53px;
+    height: 53px;
+    border-radius: 14px;
+    font-size: 28px;
+  }
+
+  .player-code {
+    font-size: 11px;
+  }
+
+  .player-identity h2 {
+    max-width: 170px;
+    font-size: 22px;
+  }
+
+  .player-score small {
+    font-size: 11px;
+  }
+
+  .player-score strong {
+    font-size: 38px;
+  }
+
+  .player-stats-row {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  .player-stats-row b {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+
+  .hp-line {
+    margin: 20px 0 12px;
+  }
+
+  .hp-label,
+  .combo-strip {
+    font-size: 12px;
+  }
+
+  .hp-label b {
+    font-size: 13px;
+  }
+
+  .hp-track {
+    height: 9px;
+    margin-top: 9px;
+  }
+
+  .combo-strip {
+    margin-bottom: 18px;
+    padding: 11px 13px;
+  }
+
+  .answer-option {
+    min-height: 78px;
+    padding: 12px;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .option-letter {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+
+  .boolean-controls .answer-option {
+    min-height: 92px;
+    font-size: 20px;
+  }
+
+  .graph-options .answer-option {
+    min-height: 165px;
+  }
+
+  .numeric-controls,
+  .number-line-answer,
+  .ordering-controls {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .numeric-controls label {
+    gap: 12px;
+    font-size: 18px;
+  }
+
+  .numeric-controls input {
+    min-height: 56px;
+    padding: 14px;
+    font-size: 18px;
+  }
+
+  .numeric-controls button,
+  .number-line-answer > button {
+    min-height: 52px;
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .number-line-answer .number-line {
+    margin-bottom: 12px;
+  }
+
+  .number-ticks text {
+    font-size: 13px;
+  }
+
+  .ordering-controls {
+    gap: 12px;
+  }
+
+  .ordered-preview {
+    min-height: 62px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .ordering-options {
+    gap: 8px;
+  }
+
+  .ordering-options .answer-option {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .ordering-actions {
+    gap: 10px;
+  }
+
+  .ordering-actions button {
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  .question-arena {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .arena-topline {
+    font-size: 11px;
+  }
+
+  .question-visual {
+    width: min(100%, 800px);
+    min-height: 200px;
+    margin-top: 24px;
+    padding: 30px;
+    gap: 16px;
+  }
+
+  .question-kicker {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .question-icon {
+    width: 29px;
+    height: 29px;
+    font-size: 18px;
+  }
+
+  .question-visual h2 {
+    font-size: clamp(26px, 2.8vw, 44px);
+  }
+
+  .graph-preview-label,
+  .ordering-hint,
+  .boss-equation-mark {
+    font-size: 14px;
+  }
+
+  .preview-steps {
+    padding: 15px 15px 15px 38px;
+    font-size: 15px;
+  }
+
+  .arena-scoreboard {
+    min-height: 68px;
+    margin-top: 20px;
+    gap: 18px;
+  }
+
+  .arena-score {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .arena-score strong {
+    font-size: 31px;
+  }
+
+  .versus-core {
+    gap: 9px;
+    font-size: 16px;
+  }
+
+  .versus-core span {
+    font-size: 22px;
+  }
+
+  .round-answer-summary {
+    margin-top: 12px;
+    font-size: 13px;
+  }
 }
 
 /* Responsive */
