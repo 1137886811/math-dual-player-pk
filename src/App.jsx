@@ -224,10 +224,17 @@ function Countdown({ value }) {
   );
 }
 
+function getExpressionSize(label) {
+  const length = [...label].length;
+  if (length >= 13) return "compact";
+  if (length >= 11) return "medium";
+  return "large";
+}
+
 function AnswerCard({ item, locked, isCorrect, onResolve }) {
   return (
     <button
-      className={`answer-card ${locked ? (isCorrect ? "correct" : "wrong") : ""}`}
+      className={`answer-card ${getExpressionSize(item.label)} ${locked ? (isCorrect ? "correct" : "wrong") : ""}`}
       disabled={locked}
       onPointerDown={(event) => {
         event.preventDefault();
