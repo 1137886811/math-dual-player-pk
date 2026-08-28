@@ -1,197 +1,22 @@
+// Legacy entry point kept for existing imports and future content migration.
+export { SETTINGS_STORAGE_KEY, GAME_CONFIG } from "./game/config.js";
+export { LEGACY_ITEMS as ITEMS, LEGACY_ITEMS } from "./questions/questionBank.js";
+export { QUESTIONS } from "./questions/questionBank.js";
+
+import { LEGACY_ITEMS } from "./questions/questionBank.js";
+import { DEFAULT_SETTINGS, GAME_CONFIG } from "./game/config.js";
+
+export const ITEM_MAP = new Map(LEGACY_ITEMS.map((item) => [item.id, item]));
 export const GAME_DATA = {
   meta: {
     title: "初中数学双人分屏运算 PK",
-    prompt: "选出运算结果为 {target} 的算式",
     targetValue: -24,
     curriculum: "初中数学 · 有理数、运算律、幂与平方根",
-    durationSeconds: 30,
-    countdownSeconds: 3,
-    activeCardsPerSide: 3,
-    scoreCorrect: 10,
-    scoreWrong: -5,
-    minScore: 0,
-    maxScore: 100,
+    scoreCorrect: GAME_CONFIG.baseScore,
+    scoreWrong: -GAME_CONFIG.wrongPenalty,
   },
-  items: [
-    {
-      id: "c01",
-      label: "-3 - 21",
-      value: -24,
-      kind: "expression",
-      topic: "有理数减法",
-      explanation: "-3 - 21 = -24",
-    },
-    {
-      id: "c02",
-      label: "-2 × (7 + 5)",
-      value: -24,
-      kind: "expression",
-      topic: "乘法分配律",
-      explanation: "先算括号：-2 × 12 = -24",
-    },
-    {
-      id: "c03",
-      label: "18 - 7 × 6",
-      value: -24,
-      kind: "expression",
-      topic: "有理数混合运算",
-      explanation: "先算乘法：18 - 42 = -24",
-    },
-    {
-      id: "c04",
-      label: "(-48) ÷ 2",
-      value: -24,
-      kind: "expression",
-      topic: "有理数除法",
-      explanation: "负数除以正数得负数：-48 ÷ 2 = -24",
-    },
-    {
-      id: "c05",
-      label: "2³ - 32",
-      value: -24,
-      kind: "expression",
-      topic: "有理数乘方",
-      explanation: "2³ = 8，8 - 32 = -24",
-    },
-    {
-      id: "c06",
-      label: "(-3)² - 33",
-      value: -24,
-      kind: "expression",
-      topic: "乘方与有理数减法",
-      explanation: "(-3)² = 9，9 - 33 = -24",
-    },
-    {
-      id: "c07",
-      label: "(-3/4) × 32",
-      value: -24,
-      kind: "expression",
-      topic: "有理数乘法",
-      explanation: "32 ÷ 4 = 8，-3 × 8 = -24",
-    },
-    {
-      id: "c08",
-      label: "(3/5) × (-40)",
-      value: -24,
-      kind: "expression",
-      topic: "分数乘法",
-      explanation: "40 ÷ 5 = 8，3 × (-8) = -24",
-    },
-    {
-      id: "c09",
-      label: "√36 - 30",
-      value: -24,
-      kind: "expression",
-      topic: "平方根",
-      explanation: "√36 = 6，6 - 30 = -24",
-    },
-    {
-      id: "c10",
-      label: "(-2)⁴ - 40",
-      value: -24,
-      kind: "expression",
-      topic: "乘方与减法",
-      explanation: "(-2)⁴ = 16，16 - 40 = -24",
-    },
-    {
-      id: "d01",
-      label: "18 - 6 × 6",
-      value: -18,
-      kind: "expression",
-      topic: "有理数混合运算",
-      explanation: "先算乘法：18 - 36 = -18",
-    },
-    {
-      id: "d02",
-      label: "(-2) × (7 - 5)",
-      value: -4,
-      kind: "expression",
-      topic: "括号与有理数乘法",
-      explanation: "括号内为 2，结果是 -4",
-    },
-    {
-      id: "d03",
-      label: "2³ - 24",
-      value: -16,
-      kind: "expression",
-      topic: "有理数乘方",
-      explanation: "2³ = 8，8 - 24 = -16",
-    },
-    {
-      id: "d04",
-      label: "(-3)² - 24",
-      value: -15,
-      kind: "expression",
-      topic: "乘方与有理数减法",
-      explanation: "(-3)² = 9，9 - 24 = -15",
-    },
-    {
-      id: "d05",
-      label: "(-3/4) × 24",
-      value: -18,
-      kind: "expression",
-      topic: "有理数乘法",
-      explanation: "24 ÷ 4 = 6，-3 × 6 = -18",
-    },
-    {
-      id: "d06",
-      label: "(3/5) × 40",
-      value: 24,
-      kind: "expression",
-      topic: "分数乘法",
-      explanation: "两个因数同号，结果为 24",
-    },
-    {
-      id: "d07",
-      label: "√49 - 24",
-      value: -17,
-      kind: "expression",
-      topic: "平方根",
-      explanation: "√49 = 7，7 - 24 = -17",
-    },
-    {
-      id: "d08",
-      label: "(-48) ÷ (-2)",
-      value: 24,
-      kind: "expression",
-      topic: "有理数除法",
-      explanation: "负数除以负数得正数：结果为 24",
-    },
-    {
-      id: "d09",
-      label: "5² - 24",
-      value: 1,
-      kind: "expression",
-      topic: "乘方与减法",
-      explanation: "5² = 25，25 - 24 = 1",
-    },
-    {
-      id: "d10",
-      label: "(-6) × (4 - 1)",
-      value: -18,
-      kind: "expression",
-      topic: "括号与有理数乘法",
-      explanation: "括号内为 3，-6 × 3 = -18",
-    },
-  ],
+  items: LEGACY_ITEMS,
 };
 
-export const ITEMS = GAME_DATA.items;
-export const ITEM_MAP = new Map(ITEMS.map((item) => [item.id, item]));
-
-export const DEFAULT_SETTINGS = {
-  duration: GAME_DATA.meta.durationSeconds,
-  target: GAME_DATA.meta.targetValue,
-  correctPoints: GAME_DATA.meta.scoreCorrect,
-  wrongPoints: Math.abs(GAME_DATA.meta.scoreWrong),
-  minScore: GAME_DATA.meta.minScore,
-  maxScore: GAME_DATA.meta.maxScore,
-  sound: false,
-  showCombo: true,
-  independentShuffle: true,
-  leftName: "红队",
-  rightName: "蓝队",
-};
-
-export const SETTINGS_STORAGE_KEY = "classroom-split-pk-settings";
+export { DEFAULT_SETTINGS };
 

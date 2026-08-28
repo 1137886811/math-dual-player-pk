@@ -1,11 +1,16 @@
-# 初中数学双人 PK
+# 初中数学双人 PK · Math Arena
 
 这是从 `https://www.4k.garden/` 可公开获取的前端页面恢复出的本地项目。
 
 ## 目录说明
 
 - `src/`：可继续编辑的 React 源码。
-- `src/gameData.js`：初中题库、知识点解析、游戏默认参数和本地设置键名。
+- `src/game/config.js`：回合、计分、默认设置和课堂模式配置。
+- `src/game/engine.js`：单一可信游戏状态、reducer、回合生成和统计。
+- `src/questions/questionBank.js`：向后兼容的旧算式题和可扩展初中题型 Schema。
+- `src/questions/QuestionRenderer.jsx`：选择、输入、判断、数轴、函数图、几何、找错和排序渲染器。
+- `src/components/`：Setup、竞技场、玩家面板、回合反馈和结算组件。
+- `src/gameData.js`：旧导入路径兼容层，新的题库请编辑 `src/questions/questionBank.js`。
 - `src/App.jsx`：游戏状态、计分、倒计时、暂停、结果和答案复盘逻辑。
 - `src/styles.css`：已整理为可读格式的页面样式。
 - `assets/`：从原站下载的构建资源，用于核对原页面。
@@ -23,11 +28,17 @@ npm run dev
 
 然后打开终端显示的本地地址。也可以执行 `npm run build` 生成发布文件。
 
+游戏引擎测试可执行：
+
+```bash
+npm test
+```
+
 如果暂时只想查看原站构建副本，可用任意静态 HTTP 服务打开 `standalone.html`；不要直接双击 HTML 文件，以免浏览器的本地模块安全策略阻止资源加载。
 
-## 题库范围
+## 游戏范围
 
-当前题库围绕“选出运算结果为 -24 的算式”，覆盖初中阶段常见的有理数、混合运算、运算律、乘方、分数运算和平方根。教师可以在 `src/gameData.js` 中继续增删题目；每道题的 `value` 会参与判题，设置面板中的目标值也会同步生效。
+当前版本以轻电竞课堂竞技场为核心，支持经典 PK、极速 PK、Combo、双倍积分、图形挑战、神秘回合和 Final Boss。题库覆盖初中阶段常见的有理数、方程、整式、幂、分数、实数、函数、数轴和几何内容，并记录每道题的知识点与解析用于结算复盘。
 
 ## 恢复范围
 
