@@ -2,6 +2,9 @@
 export { SETTINGS_STORAGE_KEY, GAME_CONFIG } from "./game/config.js";
 export { LEGACY_ITEMS as ITEMS, LEGACY_ITEMS } from "./questions/questionBank.js";
 export { QUESTIONS } from "./questions/questionBank.js";
+export { CHAPTERS, KNOWLEDGE_POINTS, LEGACY_KNOWLEDGE_POINT_MAP } from "./questions/knowledgePoints.js";
+export { selectQuestionCandidates, selectQuestions, selectBossQuestion } from "./questions/questionSelector.js";
+export { validateQuestionBank } from "./questions/questionBankValidation.js";
 
 import { LEGACY_ITEMS } from "./questions/questionBank.js";
 import { DEFAULT_SETTINGS, GAME_CONFIG } from "./game/config.js";

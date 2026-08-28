@@ -4,7 +4,9 @@ import {
   ROUND_TYPES,
   ROUND_TYPE_LABELS,
 } from "./config.js";
-import { QUESTIONS, QUESTION_TYPE_META } from "../questions/questionBank.js";
+import { QUESTION_TYPE_META } from "../questions/questionBank.js";
+import { buildQuestionPool } from "../questions/questionSelector.js";
+import { normalizeSettings } from "../questions/knowledgePoints.js";
 
 export const SIDES = ["left", "right"];
 
@@ -95,47 +97,8 @@ function createPlayer(name, avatar) {
   };
 }
 
-function getMatchingQuestions(settings) {
-  const gradeMatches = (question) =>
-    settings.grade === "全部" || question.grade === settings.grade;
-  const topicMatches = (question) =>
-    settings.topic === "全部" || question.topic === settings.topic;
-  const difficultyMatches = (question) => question.difficulty <= settings.difficulty;
-
-  const exact = QUESTIONS.filter(
-    (question) => gradeMatches(question) && topicMatches(question) && difficultyMatches(question),
-  );
-  if (exact.length >= 2) return exact;
-
-  const byGradeAndTopic = QUESTIONS.filter(
-    (question) => gradeMatches(question) && topicMatches(question),
-  );
-  if (byGradeAndTopic.length >= 2) return byGradeAndTopic;
-
-  const byGrade = QUESTIONS.filter(gradeMatches);
-  return byGrade.length >= 2 ? byGrade : QUESTIONS;
-}
-
 export function buildRounds(settings, random = Math.random) {
-  const pool = shuffle(getMatchingQuestions(settings), random);
-  const nonBoss = pool.filter((question) => question.type !== "boss");
-  const bosses = pool.filter((question) => question.type === "boss");
-  const globalBosses = QUESTIONS.filter((question) => question.type === "boss");
-  const questionCount = Math.min(
-    Math.max(5, Number(settings.questionCount) || DEFAULT_SETTINGS.questionCount),
-    GAME_CONFIG.maxQuestions,
-  );
-  const rounds = [];
-
-  for (let index = 0; index < questionCount; index += 1) {
-    if (index === questionCount - 1) {
-      rounds.push(bosses[0] ?? globalBosses[index % globalBosses.length]);
-      continue;
-    }
-    rounds.push(nonBoss[index % nonBoss.length] ?? pool[index % pool.length]);
-  }
-
-  return rounds;
+  return buildQuestionPool(normalizeSettings(settings), random).slice(0, GAME_CONFIG.maxQuestions);
 }
 
 export function roundTypeFor(question, index, total) {
@@ -218,15 +181,15 @@ function scoreMultiplier(state) {
   return multiplier;
 }
 
-function updateKnowledgeStats(player, topic, isCorrect, responseMs) {
-  const current = player.knowledgeStats[topic] ?? {
+function updateKnowledgeStats(player, knowledgePointId, isCorrect, responseMs) {
+  const current = player.knowledgeStats[knowledgePointId] ?? {
     attempts: 0,
     correct: 0,
     timeMs: 0,
   };
   return {
     ...player.knowledgeStats,
-    [topic]: {
+    [knowledgePointId]: {
       attempts: current.attempts + 1,
       correct: current.correct + Number(isCorrect),
       timeMs: current.timeMs + responseMs,
@@ -292,7 +255,7 @@ function applyPlayerAnswer(state, side, answer, responseMs, timedOut = false) {
         : player.fastestAnswerMs,
     knowledgeStats: updateKnowledgeStats(
       player,
-      question.topic,
+      question.primaryKnowledgePointId,
       isCorrect,
       safeResponseMs,
     ),
@@ -329,6 +292,10 @@ function finalizeRound(state, answers) {
       ...state.history,
       {
         questionId: state.question.id,
+        grade: state.question.grade,
+        chapterId: state.question.chapterId,
+        primaryKnowledgePointId: state.question.primaryKnowledgePointId,
+        secondaryKnowledgePointIds: state.question.secondaryKnowledgePointIds ?? [],
         questionType: state.question.type,
         knowledgePoint: state.question.topic,
         roundType: state.roundType,
@@ -368,7 +335,7 @@ function timeoutRound(state) {
 export function gameReducer(state, action) {
   switch (action.type) {
     case "START_MATCH": {
-      const settings = { ...DEFAULT_SETTINGS, ...action.settings };
+      const settings = normalizeSettings({ ...DEFAULT_SETTINGS, ...action.settings });
       const rounds = buildRounds(settings, action.random);
       const base = createInitialGame(settings);
       return {

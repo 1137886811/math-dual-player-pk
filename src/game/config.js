@@ -51,7 +51,8 @@ export const GAME_CONFIG = Object.freeze({
 
 export const DEFAULT_SETTINGS = Object.freeze({
   grade: "全部",
-  topic: "全部",
+  chapterId: "all",
+  knowledgePointId: "all",
   difficulty: 2,
   questionCount: 10,
   mode: "classic",

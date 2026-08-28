@@ -1,3 +1,5 @@
+import { CHAPTERS, KNOWLEDGE_POINTS } from "./knowledgePoints.js";
+
 // 保留旧版本的算式数据，便于后续继续编辑或迁移旧题。
 export const LEGACY_ITEMS = [
   { id: "c01", label: "-3-21", value: -24, isCorrect: true, kind: "expression" },
@@ -21,12 +23,10 @@ export const LEGACY_ITEMS = [
 
 const choice = (id, label, description) => ({ id, label, description });
 
-export const QUESTIONS = [
+const RAW_QUESTIONS = [
   {
     id: "choice-integers-01",
     type: "choice",
-    grade: "七年级",
-    topic: "有理数",
     difficulty: 1,
     prompt: "下列哪个算式的结果是 -24？",
     choices: [
@@ -41,8 +41,6 @@ export const QUESTIONS = [
   {
     id: "choice-integers-02",
     type: "choice",
-    grade: "七年级",
-    topic: "有理数",
     difficulty: 2,
     prompt: "下列哪个算式的结果是 -24？",
     choices: [
@@ -57,8 +55,6 @@ export const QUESTIONS = [
   {
     id: "choice-mixed-01",
     type: "choice",
-    grade: "七年级",
-    topic: "有理数",
     difficulty: 2,
     prompt: "按照先乘除、后加减的顺序计算，正确结果是？",
     choices: [
@@ -73,8 +69,6 @@ export const QUESTIONS = [
   {
     id: "choice-power-01",
     type: "choice",
-    grade: "八年级",
-    topic: "幂运算",
     difficulty: 2,
     prompt: "下列哪个算式的结果是 -24？",
     choices: [
@@ -89,8 +83,6 @@ export const QUESTIONS = [
   {
     id: "choice-fraction-01",
     type: "choice",
-    grade: "七年级",
-    topic: "分数运算",
     difficulty: 2,
     prompt: "下列分数运算结果为 -24 的是？",
     choices: [
@@ -105,8 +97,6 @@ export const QUESTIONS = [
   {
     id: "choice-root-01",
     type: "choice",
-    grade: "九年级",
-    topic: "实数",
     difficulty: 2,
     prompt: "下列哪个算式的结果是 -24？",
     choices: [
@@ -121,8 +111,6 @@ export const QUESTIONS = [
   {
     id: "choice-law-01",
     type: "choice",
-    grade: "八年级",
-    topic: "整式运算",
     difficulty: 2,
     prompt: "利用乘法分配律，下面哪一项等于 -24？",
     choices: [
@@ -137,8 +125,6 @@ export const QUESTIONS = [
   {
     id: "equation-basic-01",
     type: "numeric",
-    grade: "七年级",
-    topic: "一元一次方程",
     difficulty: 1,
     prompt: "解方程：2x + 5 = 13，求 x。",
     answer: 4,
@@ -148,8 +134,6 @@ export const QUESTIONS = [
   {
     id: "equation-basic-02",
     type: "numeric",
-    grade: "七年级",
-    topic: "一元一次方程",
     difficulty: 2,
     prompt: "解方程：5 - 2x = 13，求 x。",
     answer: -4,
@@ -159,8 +143,6 @@ export const QUESTIONS = [
   {
     id: "equation-parentheses-01",
     type: "numeric",
-    grade: "七年级",
-    topic: "一元一次方程",
     difficulty: 2,
     prompt: "解方程：3(x - 2) = 12，求 x。",
     answer: 6,
@@ -170,8 +152,6 @@ export const QUESTIONS = [
   {
     id: "equation-fraction-01",
     type: "numeric",
-    grade: "八年级",
-    topic: "一元一次方程",
     difficulty: 3,
     prompt: "解方程：(3x - 5) ÷ 2 = 7，求 x。",
     answer: 19 / 3,
@@ -182,8 +162,6 @@ export const QUESTIONS = [
   {
     id: "true-false-square-01",
     type: "trueFalse",
-    grade: "七年级",
-    topic: "幂运算",
     difficulty: 1,
     prompt: "判断：(-3)² = -9。",
     answer: false,
@@ -192,8 +170,6 @@ export const QUESTIONS = [
   {
     id: "true-false-fraction-01",
     type: "trueFalse",
-    grade: "七年级",
-    topic: "分数运算",
     difficulty: 1,
     prompt: "判断：0.25 = 1/4。",
     answer: true,
@@ -202,8 +178,6 @@ export const QUESTIONS = [
   {
     id: "true-false-root-01",
     type: "trueFalse",
-    grade: "九年级",
-    topic: "实数",
     difficulty: 2,
     prompt: "判断：√49 = ±7。",
     answer: false,
@@ -212,8 +186,6 @@ export const QUESTIONS = [
   {
     id: "true-false-algebra-01",
     type: "trueFalse",
-    grade: "八年级",
-    topic: "整式运算",
     difficulty: 2,
     prompt: "判断：a² + a² = 2a²。",
     answer: true,
@@ -222,8 +194,6 @@ export const QUESTIONS = [
   {
     id: "number-line-01",
     type: "numberLine",
-    grade: "七年级",
-    topic: "数轴与实数",
     difficulty: 2,
     prompt: "在数轴上点击 -3/2 的位置。",
     answer: -1.5,
@@ -235,8 +205,6 @@ export const QUESTIONS = [
   {
     id: "number-line-02",
     type: "numberLine",
-    grade: "八年级",
-    topic: "数轴与实数",
     difficulty: 2,
     prompt: "在数轴上点击 2.5 的位置。",
     answer: 2.5,
@@ -248,8 +216,6 @@ export const QUESTIONS = [
   {
     id: "graph-line-01",
     type: "graphChoice",
-    grade: "八年级",
-    topic: "函数图像",
     difficulty: 2,
     prompt: "哪个图像表示一次函数 y = -2x + 3？",
     answer: "b",
@@ -264,8 +230,6 @@ export const QUESTIONS = [
   {
     id: "graph-line-02",
     type: "graphChoice",
-    grade: "八年级",
-    topic: "函数图像",
     difficulty: 3,
     prompt: "哪个图像表示一次函数 y = 0.5x - 1？",
     answer: "c",
@@ -280,8 +244,6 @@ export const QUESTIONS = [
   {
     id: "geometry-triangle-01",
     type: "geometry",
-    grade: "七年级",
-    topic: "几何图形",
     difficulty: 1,
     prompt: "在 △ABC 中，∠A=50°，∠B=60°，求 ∠C。",
     answer: "c",
@@ -292,8 +254,6 @@ export const QUESTIONS = [
   {
     id: "geometry-parallel-01",
     type: "geometry",
-    grade: "八年级",
-    topic: "几何图形",
     difficulty: 2,
     prompt: "两条平行线被截线所截，若同旁内角之一为 65°，另一个是多少？",
     answer: "d",
@@ -304,8 +264,6 @@ export const QUESTIONS = [
   {
     id: "error-equation-01",
     type: "errorFinding",
-    grade: "七年级",
-    topic: "一元一次方程",
     difficulty: 2,
     prompt: "下面解方程的哪一步开始出现错误？",
     steps: [
@@ -321,8 +279,6 @@ export const QUESTIONS = [
   {
     id: "ordering-equation-01",
     type: "ordering",
-    grade: "七年级",
-    topic: "一元一次方程",
     difficulty: 2,
     prompt: "将解方程 2(x-3)=10 的步骤按正确顺序排列。",
     steps: [
@@ -337,8 +293,6 @@ export const QUESTIONS = [
   {
     id: "boss-function-01",
     type: "boss",
-    grade: "八年级",
-    topic: "函数图像",
     difficulty: 3,
     prompt: "BOSS：一次函数经过 (2,5) 和 (4,9)，求斜率 k。",
     answer: 2,
@@ -348,8 +302,6 @@ export const QUESTIONS = [
   {
     id: "boss-equation-01",
     type: "boss",
-    grade: "七年级",
-    topic: "一元一次方程",
     difficulty: 3,
     prompt: "BOSS：解方程 (3x-5)÷2=7，求 x。",
     answer: 19 / 3,
@@ -360,8 +312,6 @@ export const QUESTIONS = [
   {
     id: "boss-root-01",
     type: "boss",
-    grade: "九年级",
-    topic: "实数",
     difficulty: 3,
     prompt: "BOSS：若 √(x+1)=4，且 x+1≥0，求 x。",
     answer: 15,
@@ -370,18 +320,54 @@ export const QUESTIONS = [
   },
 ];
 
-export const TOPIC_OPTIONS = [
+const QUESTION_METADATA = Object.freeze({
+  "choice-integers-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-operations" },
+  "choice-integers-02": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-operations" },
+  "choice-mixed-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-operations" },
+  "choice-power-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-powers" },
+  "choice-fraction-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-fractions", secondaryKnowledgePointIds: ["g7-rational-operations"] },
+  "choice-root-01": { grade: 8, semester: 2, chapterId: "g8-square-roots", primaryKnowledgePointId: "g8-arithmetic-square-root" },
+  "choice-law-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-laws", secondaryKnowledgePointIds: ["g7-rational-operations"] },
+  "equation-basic-01": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-solving" },
+  "equation-basic-02": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-solving" },
+  "equation-parentheses-01": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-solving" },
+  "equation-fraction-01": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-solving" },
+  "true-false-square-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-powers" },
+  "true-false-fraction-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-fractions" },
+  "true-false-root-01": { grade: 8, semester: 2, chapterId: "g8-square-roots", primaryKnowledgePointId: "g8-arithmetic-square-root" },
+  "true-false-algebra-01": { grade: 7, semester: 1, chapterId: "g7-algebraic-expressions", primaryKnowledgePointId: "g7-like-terms" },
+  "number-line-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-number-line" },
+  "number-line-02": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-number-line" },
+  "graph-line-01": { grade: 8, semester: 2, chapterId: "g8-linear-function", primaryKnowledgePointId: "g8-linear-function-graph" },
+  "graph-line-02": { grade: 8, semester: 2, chapterId: "g8-linear-function", primaryKnowledgePointId: "g8-linear-function-graph" },
+  "geometry-triangle-01": { grade: 8, semester: 1, chapterId: "g8-triangles", primaryKnowledgePointId: "g8-triangle-angle-sum" },
+  "geometry-parallel-01": { grade: 7, semester: 2, chapterId: "g7-intersecting-parallel-lines", primaryKnowledgePointId: "g7-parallel-line-angles" },
+  "error-equation-01": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-error" },
+  "ordering-equation-01": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-steps" },
+  "boss-function-01": { grade: 8, semester: 2, chapterId: "g8-linear-function", primaryKnowledgePointId: "g8-linear-function-expression" },
+  "boss-equation-01": { grade: 7, semester: 1, chapterId: "g7-linear-equations", primaryKnowledgePointId: "g7-linear-equation-solving" },
+  "boss-root-01": { grade: 8, semester: 2, chapterId: "g8-square-roots", primaryKnowledgePointId: "g8-arithmetic-square-root" },
+});
+
+export const QUESTIONS = Object.freeze(RAW_QUESTIONS.map((question) => {
+  const metadata = QUESTION_METADATA[question.id];
+  const point = KNOWLEDGE_POINTS[metadata?.primaryKnowledgePointId];
+  if (!metadata || !point) throw new Error(`Question ${question.id} has incomplete knowledge metadata`);
+  return Object.freeze({
+    ...question,
+    ...metadata,
+    grade: point.grade,
+    chapterId: point.chapterId,
+    topic: KNOWLEDGE_POINTS[metadata.primaryKnowledgePointId]?.name,
+    stem: question.prompt,
+    secondaryKnowledgePointIds: metadata.secondaryKnowledgePointIds ?? [],
+  });
+}));
+
+export const TOPIC_OPTIONS = Object.freeze([
   "全部",
-  "有理数",
-  "分数运算",
-  "整式运算",
-  "幂运算",
-  "一元一次方程",
-  "数轴与实数",
-  "实数",
-  "函数图像",
-  "几何图形",
-];
+  ...CHAPTERS.map((chapter) => chapter.name),
+]);
 
 export const QUESTION_TYPE_META = {
   choice: { label: "QUICK MATH", icon: "＋" },

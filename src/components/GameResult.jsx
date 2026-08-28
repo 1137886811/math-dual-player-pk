@@ -1,6 +1,7 @@
 import React from "react";
 import { ROUND_TYPE_LABELS } from "../game/config.js";
 import { formatAnswer, playerSummary, winnerOf } from "../game/engine.js";
+import { knowledgePointDisplayName, resolveKnowledgePointId } from "../questions/knowledgePoints.js";
 
 function seconds(milliseconds) {
   return milliseconds ? `${(milliseconds / 1000).toFixed(1)}s` : "—";
@@ -11,18 +12,21 @@ function accuracy(player) {
 }
 
 function KnowledgeTable({ game }) {
-  const topics = [...new Set(game.history.map((record) => record.knowledgePoint))];
+  const knowledgePoints = [...new Map(game.history.map((record) => {
+    const id = resolveKnowledgePointId(record.primaryKnowledgePointId ?? record.knowledgePoint);
+    return [id, id];
+  })).values()];
   return (
     <section className="result-section knowledge-section">
       <div className="result-section-heading"><span>CLASSROOM REVIEW</span><h2>本局知识点表现</h2></div>
       <div className="knowledge-table">
         <div className="knowledge-head"><span>知识点</span><b>{game.players.left.name}</b><b>{game.players.right.name}</b></div>
-        {topics.map((topic) => {
-          const left = game.players.left.knowledgeStats[topic] ?? { correct: 0, attempts: 0 };
-          const right = game.players.right.knowledgeStats[topic] ?? { correct: 0, attempts: 0 };
+        {knowledgePoints.map((knowledgePointId) => {
+          const left = game.players.left.knowledgeStats[knowledgePointId] ?? { correct: 0, attempts: 0 };
+          const right = game.players.right.knowledgeStats[knowledgePointId] ?? { correct: 0, attempts: 0 };
           return (
-            <div className="knowledge-row" key={topic}>
-              <span>{topic}</span>
+            <div className="knowledge-row" key={knowledgePointId}>
+              <span>{knowledgePointDisplayName(knowledgePointId)}</span>
               <b className={left.correct === left.attempts ? "all-correct" : "needs-review"}>{left.correct} / {left.attempts}</b>
               <b className={right.correct === right.attempts ? "all-correct" : "needs-review"}>{right.correct} / {right.attempts}</b>
             </div>

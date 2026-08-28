@@ -1,19 +1,21 @@
 import React, { useEffect, useReducer, useState } from "react";
 import { DEFAULT_SETTINGS, SETTINGS_STORAGE_KEY } from "./game/config.js";
 import { createInitialGame, gameReducer } from "./game/engine.js";
+import { normalizeSettings } from "./questions/knowledgePoints.js";
 import GameHeader from "./components/GameHeader.jsx";
 import GameResult from "./components/GameResult.jsx";
 import PlayerPanel from "./components/PlayerPanel.jsx";
 import QuestionArena from "./components/QuestionArena.jsx";
 import RoundOverlay from "./components/RoundOverlay.jsx";
+import QuestionAudit from "./components/QuestionAudit.jsx";
 import SetupScreen from "./components/SetupScreen.jsx";
 import "./styles.css";
 
 function loadSettings() {
   try {
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? "{}") };
+    return normalizeSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? "{}") });
   } catch {
-    return { ...DEFAULT_SETTINGS };
+    return normalizeSettings(DEFAULT_SETTINGS);
   }
 }
 
@@ -51,6 +53,10 @@ export default function App() {
     resetScrollPosition();
     dispatch({ type: "RETURN_SETUP", settings });
   };
+
+  if (new URLSearchParams(window.location.search).get("debug") === "questions") {
+    return <QuestionAudit />;
+  }
 
   if (game.phase === "SETUP") {
     return <SetupScreen settings={settings} onChange={setSettings} onStart={startMatch} />;

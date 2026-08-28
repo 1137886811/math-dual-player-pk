@@ -1,6 +1,7 @@
 import React from "react";
 import { ROUND_TYPE_DESCRIPTIONS, ROUND_TYPE_LABELS, ROUND_TYPES } from "../game/config.js";
 import { roundLabel } from "../game/engine.js";
+import { gradeLabel, knowledgePointPath } from "../questions/knowledgePoints.js";
 
 function formatTime(remainingMs) {
   return `${(Math.max(0, remainingMs) / 1000).toFixed(1)}s`;
@@ -10,6 +11,9 @@ export default function GameHeader({ game, onPause, onSetup }) {
   const boss = game.roundType === ROUND_TYPES.BOSS;
   const roundText = ROUND_TYPE_LABELS[game.roundType] ?? roundLabel(game.roundType);
   const progress = game.rounds.length ? `${game.roundIndex + 1} / ${game.rounds.length}` : "—";
+  const questionScope = game.question
+    ? `${gradeLabel(game.question.grade)} · ${knowledgePointPath(game.question.primaryKnowledgePointId)}`
+    : "";
   return (
     <header className={`game-header ${boss ? "boss-header" : ""}`}>
       <div className="header-brand">
@@ -23,7 +27,7 @@ export default function GameHeader({ game, onPause, onSetup }) {
         <div className="round-line">
           <span>第 {progress} 题</span>
           <b className={`round-pill ${game.roundType.toLowerCase()}`}>{roundText}</b>
-          <span>{game.question?.topic}</span>
+          <span title={questionScope}>{questionScope}</span>
           <span>{game.question ? [1, 2, 3].map((level) => level <= game.question.difficulty ? "★" : "☆") : ""}</span>
         </div>
         <small>{ROUND_TYPE_DESCRIPTIONS[game.roundType]}</small>
