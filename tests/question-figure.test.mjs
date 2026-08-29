@@ -7,9 +7,9 @@ const FIGURE_TYPES = new Set(["geometry", "numberLine", "graphChoice"]);
 test("all figure questions provide the data required by the shared figure renderer", () => {
   const figureQuestions = ALL_QUESTIONS.filter((question) => FIGURE_TYPES.has(question.type) || question.diagram);
 
-  assert.equal(figureQuestions.length, 20);
+  assert.equal(figureQuestions.length, 21);
   assert.equal(figureQuestions.filter((question) => question.type === "geometry").length, 8);
-  assert.equal(figureQuestions.filter((question) => question.type === "numberLine").length, 4);
+  assert.equal(figureQuestions.filter((question) => question.type === "numberLine").length, 5);
   assert.equal(figureQuestions.filter((question) => question.type === "graphChoice").length, 6);
   assert.equal(figureQuestions.filter((question) => question.diagram).length, 10);
 

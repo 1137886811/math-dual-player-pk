@@ -20,6 +20,8 @@ export function getCoverageReport({ questions = ALL_QUESTIONS, generators = QUES
     const staticQuestions = pointQuestions.filter((question) => question.sourceType !== "generated");
     const generatedQuestions = pointQuestions.filter((question) => question.sourceType === "generated");
     const stock = getQuestionStockMetrics(pointQuestions);
+    const standardQuestions = pointQuestions.filter((question) => question.difficulty <= 2);
+    const standardStock = getQuestionStockMetrics(standardQuestions);
     const types = [...new Set(pointQuestions.map((question) => question.type))];
     const templates = [...new Set(pointQuestions.map((question) => question.templateId).filter(Boolean))];
     const dimensions = [...new Set(pointQuestions.map((question) => question.skillDimension).filter(Boolean))];
@@ -34,6 +36,7 @@ export function getCoverageReport({ questions = ALL_QUESTIONS, generators = QUES
     const hardFailures = [
       pointQuestions.length === 0,
       stock.effectiveUniqueCount < 10,
+      standardStock.effectiveUniqueCount < 10,
       types.length < requirement.minDistinctTypes,
       dimensions.length === 0,
       missingDimensions.length > 0,
@@ -59,6 +62,8 @@ export function getCoverageReport({ questions = ALL_QUESTIONS, generators = QUES
       generatedCount: generatedQuestions.length,
       effectiveUniqueCount: stock.effectiveUniqueCount,
       stock,
+      standardEffectiveUniqueCount: standardStock.effectiveUniqueCount,
+      standardStock,
       generatorCount,
       totalCount: pointQuestions.length,
       types,

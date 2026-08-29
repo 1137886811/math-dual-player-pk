@@ -63,6 +63,7 @@ test("every leaf can assemble ten distinct questions at standard difficulty", ()
     assert.ok(availableQuestionCount(filter) >= 10, point.id);
     const rounds = buildQuestionPool({ ...filter, questionCount: 10 }, () => 0.37);
     assert.equal(rounds.length, 10, point.id);
+    assert.ok(rounds.every((question) => question.difficulty <= 2), point.id);
     assert.equal(getEffectiveQuestionCount(rounds), 10, point.id);
   }
 });
@@ -77,6 +78,6 @@ test("selector sees static and generated questions in the same canonical scope",
   assert.ok(candidates.some((question) => question.sourceType === "generated"));
   assert.equal(new Set(candidates.map((question) => question.id)).size, candidates.length);
   assert.ok(candidates.every((question) => question.grade === 7 && question.chapterId === "g7-linear-equations"));
-  assert.equal(ALL_QUESTIONS.length, 186);
+  assert.equal(ALL_QUESTIONS.length, 190);
 });
 

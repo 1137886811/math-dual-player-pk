@@ -88,11 +88,11 @@ export function selectDiverseQuestions(questions, count, random = Math.random) {
 }
 
 export function selectBossQuestion(filter = {}, random = Math.random) {
-  const scoped = selectQuestionCandidates({
-    ...filter,
-    difficulty: undefined,
-    maxDifficulty: undefined,
-  });
+  // The final round must stay inside the same grade/chapter/knowledge-point
+  // and difficulty scope as the rest of the match. Previously the difficulty
+  // filter was removed here, which made the inventory count a high-difficulty
+  // Boss even when the player selected “standard”.
+  const scoped = selectQuestionCandidates(filter);
   if (!scoped.length) return null;
 
   const bossCandidates = scoped.filter((question) => question.type === "boss");
@@ -113,11 +113,12 @@ export function availableQuestionCount(filter = {}) {
 export function buildQuestionPool(settings = {}, random = Math.random) {
   const normalized = normalizeSettings(settings);
   const requestedCount = Math.max(1, Number(normalized.questionCount) || 1);
+  const maxDifficulty = normalized.difficulty ?? normalized.maxDifficulty ?? 3;
   const filter = {
     grade: normalized.grade,
     chapterId: normalized.chapterId,
     knowledgePointId: normalized.knowledgePointId,
-    maxDifficulty: normalized.difficulty,
+    maxDifficulty,
   };
   const candidates = selectQuestionCandidates(filter);
   if (!candidates.length) return [];

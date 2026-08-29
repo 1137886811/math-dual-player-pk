@@ -33,7 +33,7 @@ export function getEffectiveQuestionCount(questions = []) {
 export function getQuestionStockMetrics(questions = []) {
   const validQuestions = questions.filter(Boolean);
   const by = (predicate) => validQuestions.filter(predicate).length;
-  const types = ["choice", "numeric", "trueFalse", "numberLine", "graphChoice", "geometry", "boss"];
+  const types = ["choice", "numeric", "trueFalse", "numberLine", "graphChoice", "geometry", "errorFinding", "ordering", "boss"];
   return {
     staticCount: by((question) => question.sourceType !== "generated"),
     generatedCount: by((question) => question.sourceType === "generated"),
