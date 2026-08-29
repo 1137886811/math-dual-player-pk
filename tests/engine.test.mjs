@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { DEFAULT_SETTINGS, ROUND_TYPES } from "../src/game/config.js";
 import { QUESTIONS } from "../src/questions/questionBank.js";
+import { ALL_QUESTIONS, GENERATED_QUESTIONS } from "../src/questions/questionCatalog.js";
 import { validateQuestionBank } from "../src/questions/questionBankValidation.js";
 import { getDescendantKnowledgePointIds, normalizeSettings } from "../src/questions/knowledgePoints.js";
 import { selectBossQuestion, selectQuestionCandidates, selectQuestions } from "../src/questions/questionSelector.js";
@@ -28,16 +29,17 @@ function readyGame(settings = {}) {
 }
 
 test("every question schema accepts its declared answer", () => {
-  assert.ok(QUESTIONS.length >= 20);
-  for (const question of QUESTIONS) {
+  assert.ok(ALL_QUESTIONS.length >= 70);
+  assert.equal(GENERATED_QUESTIONS.length, 6);
+  for (const question of ALL_QUESTIONS) {
     assert.equal(answersEqual(question, question.answer), true, question.id);
   }
 });
 
 test("the question bank has valid canonical metadata", () => {
   assert.deepEqual(validateQuestionBank(), []);
-  assert.ok(QUESTIONS.every((question) => question.primaryKnowledgePointId && question.chapterId));
-  assert.ok(QUESTIONS.every((question) => Array.isArray(question.secondaryKnowledgePointIds)));
+  assert.ok(ALL_QUESTIONS.every((question) => question.primaryKnowledgePointId && question.chapterId));
+  assert.ok(ALL_QUESTIONS.every((question) => Array.isArray(question.secondaryKnowledgePointIds)));
 });
 
 test("legacy topic settings migrate to an ID without leaking the old field", () => {
@@ -73,7 +75,7 @@ test("question shortage never crosses knowledge points or repeats a question", (
     difficulty: 2,
     questionCount: 15,
   }, () => 0.5);
-  assert.equal(rounds.length, 1);
+  assert.equal(rounds.length, 3);
   assert.equal(new Set(rounds.map((question) => question.id)).size, rounds.length);
   assert.ok(rounds.every((question) => question.primaryKnowledgePointId === "g7-rational-laws"));
 });
@@ -94,7 +96,7 @@ test("selectQuestions filters before shuffling and never repeats", () => {
     knowledgePointId: "g7-rational-operations",
     count: 10,
   }, () => 0.25);
-  assert.equal(questions.length, 3);
+  assert.equal(questions.length, 6);
   assert.equal(new Set(questions.map((question) => question.id)).size, questions.length);
   assert.ok(questions.every((question) => question.primaryKnowledgePointId === "g7-rational-operations"));
 });

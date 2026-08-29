@@ -8,6 +8,9 @@
 - `src/game/config.js`：回合、计分、默认设置和课堂模式配置。
 - `src/game/engine.js`：单一可信游戏状态、reducer、回合生成和统计。
 - `src/questions/questionBank.js`：向后兼容的旧算式题和可扩展初中题型 Schema。
+- `src/questions/questionCatalog.js`：合并静态题与动态生成题的统一题目目录。
+- `src/questions/questionGenerators.js`：经过 Schema 校验的一元一次方程参数化生成器。
+- `src/questions/coverageConfig.js` / `src/questions/coverageReport.js`：知识点题型、模板、能力维度和难度覆盖要求及报告。
 - `src/questions/knowledgePoints.js`：年级、章节和三级知识点 Registry，以及旧设置迁移。
 - `src/questions/questionSelector.js`：唯一的题目候选筛选、库存计算和 Boss 选择器。
 - `src/questions/questionBankValidation.js`：题目结构、答案选项、年级、章节和知识点校验。
@@ -17,6 +20,7 @@
 - `src/App.jsx`：游戏状态、计分、倒计时、暂停、结果和答案复盘逻辑。
 - `src/styles.css`：已整理为可读格式的页面样式。
 - `docs/question-bank-audit.md`：题库错配审计、迁移结果和验收记录。
+- `docs/question-coverage-report.md`：补题前的逐知识点覆盖基线报告。
 - `scripts/question-bank-report.mjs`：输出年级、章节、知识点库存和稀疏知识点统计。
 - `assets/`：从原站下载的构建资源，用于核对原页面。
 - `standalone.html`：直接引用原站构建资源的静态副本。
@@ -39,7 +43,7 @@ npm run dev
 npm test
 ```
 
-开发时可打开 `/?debug=questions` 查看隐藏的题库审查页，按年级、章节、知识点、难度和题型筛选题目，并查看结构异常。
+开发时可打开 `/?debug=questions` 查看隐藏的题库审查页，查看覆盖矩阵，按年级、章节、知识点、难度和题型筛选题目，并用“生成模拟一局”检查选择器结果。
 
 题库统计可执行：
 

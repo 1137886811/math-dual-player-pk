@@ -1,5 +1,7 @@
 import { CHAPTERS, KNOWLEDGE_POINTS } from "./knowledgePoints.js";
-import { QUESTIONS, QUESTION_TYPE_META } from "./questionBank.js";
+import { QUESTION_TYPE_META } from "./questionBank.js";
+import { ALL_QUESTIONS } from "./questionCatalog.js";
+import { CONTENT_ROLES } from "./coverageConfig.js";
 
 const QUESTION_TYPES_WITH_CHOICES = new Set(["choice", "geometry", "errorFinding"]);
 
@@ -7,7 +9,7 @@ function issue(questionId, code, message) {
   return { questionId, code, message };
 }
 
-export function validateQuestionBank(questions = QUESTIONS) {
+export function validateQuestionBank(questions = ALL_QUESTIONS) {
   const errors = [];
   const ids = new Set();
 
@@ -31,6 +33,18 @@ export function validateQuestionBank(questions = QUESTIONS) {
     }
     if (question?.answer === undefined || question.answer === null) {
       errors.push(issue(questionId, "missing-answer", "answer 不能为空"));
+    }
+    if (!question?.templateId || typeof question.templateId !== "string") {
+      errors.push(issue(questionId, "missing-template", "templateId 不能为空，题目必须可按结构去重"));
+    }
+    if (!question?.skillDimension || typeof question.skillDimension !== "string") {
+      errors.push(issue(questionId, "missing-skill-dimension", "skillDimension 不能为空"));
+    }
+    if (!CONTENT_ROLES.includes(question?.contentRole)) {
+      errors.push(issue(questionId, "invalid-content-role", `无效 contentRole: ${question?.contentRole ?? "<missing>"}`));
+    }
+    if (!["static", "generated"].includes(question?.sourceType)) {
+      errors.push(issue(questionId, "invalid-source-type", `无效 sourceType: ${question?.sourceType ?? "<missing>"}`));
     }
 
     const point = KNOWLEDGE_POINTS[question?.primaryKnowledgePointId];
@@ -70,6 +84,37 @@ export function validateQuestionBank(questions = QUESTIONS) {
         if (!choiceIds.includes(question.answer)) {
           errors.push(issue(questionId, "answer-not-in-choices", "answer 不存在于 choices"));
         }
+      }
+    }
+
+    if (["numeric", "boss"].includes(question?.type) && !Number.isFinite(Number(question.answer))) {
+      errors.push(issue(questionId, "invalid-numeric-answer", "输入题答案必须是有限数字"));
+    }
+    if (question?.type === "trueFalse" && typeof question.answer !== "boolean") {
+      errors.push(issue(questionId, "invalid-boolean-answer", "判断题 answer 必须是 boolean"));
+    }
+    if (question?.type === "numberLine") {
+      if (!Number.isFinite(Number(question.min)) || !Number.isFinite(Number(question.max)) || Number(question.min) >= Number(question.max)) {
+        errors.push(issue(questionId, "invalid-number-line-range", "数轴题必须提供有效的 min/max 范围"));
+      }
+      if (!Number.isFinite(Number(question.step)) || Number(question.step) <= 0) {
+        errors.push(issue(questionId, "invalid-number-line-step", "数轴题 step 必须是正数"));
+      }
+      if (!Number.isFinite(Number(question.answer)) || Number(question.answer) < Number(question.min) || Number(question.answer) > Number(question.max)) {
+        errors.push(issue(questionId, "number-line-answer-out-of-range", "数轴题答案必须位于题目范围内"));
+      }
+    }
+    if (question?.type === "graphChoice") {
+      const graphs = question.graphs;
+      const graphIds = Array.isArray(graphs) ? graphs.map((graph) => graph.id) : [];
+      if (!Array.isArray(graphs) || graphs.length < 2 || new Set(graphIds).size !== graphIds.length || !graphIds.includes(question.answer)) {
+        errors.push(issue(questionId, "invalid-graphs", "函数图选择题必须有不重复的图像选项，且答案必须存在"));
+      }
+    }
+    if (question?.type === "ordering") {
+      const stepIds = Array.isArray(question.steps) ? question.steps.map((step) => step.id) : [];
+      if (!Array.isArray(question.steps) || question.steps.length < 2 || new Set(stepIds).size !== stepIds.length || !Array.isArray(question.answer) || question.answer.length !== stepIds.length || new Set(question.answer).size !== question.answer.length || question.answer.some((id) => !stepIds.includes(id))) {
+        errors.push(issue(questionId, "invalid-ordering", "步骤排序题的 steps 与 answer 必须是一一对应的排列"));
       }
     }
   }

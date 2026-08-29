@@ -1,4 +1,4 @@
-import { QUESTIONS } from "./questionBank.js";
+import { ALL_QUESTIONS } from "./questionCatalog.js";
 import {
   ALL_FILTER_ID,
   getDescendantKnowledgePointIds,
@@ -44,12 +44,12 @@ export function matchesQuestionFilter(question, filter = {}) {
 }
 
 export function selectQuestionCandidates(filter = {}) {
-  return uniqueQuestions(QUESTIONS.filter((question) => matchesQuestionFilter(question, filter)));
+  return uniqueQuestions(ALL_QUESTIONS.filter((question) => matchesQuestionFilter(question, filter)));
 }
 
 export function selectQuestions(filter = {}, random = Math.random) {
   const count = Math.max(0, Number(filter.count) || 0);
-  return shuffleQuestions(selectQuestionCandidates(filter), random).slice(0, count);
+  return selectDiverseQuestions(selectQuestionCandidates(filter), count, random);
 }
 
 export function shuffleQuestions(questions, random = Math.random) {
@@ -69,11 +69,33 @@ function highestDifficultyQuestion(questions, random = Math.random) {
   )[0] ?? null;
 }
 
+export function selectDiverseQuestions(questions, count, random = Math.random) {
+  const targetCount = Math.max(0, Number(count) || 0);
+  if (!targetCount) return [];
+  const shuffled = shuffleQuestions(questions, random);
+  const selected = [];
+  const usedTemplates = new Set();
+
+  for (const question of shuffled) {
+    const templateId = question.templateId ?? question.id;
+    if (usedTemplates.has(templateId)) continue;
+    selected.push(question);
+    usedTemplates.add(templateId);
+    if (selected.length >= targetCount) return selected;
+  }
+
+  for (const question of shuffled) {
+    if (selected.some((selectedQuestion) => selectedQuestion.id === question.id)) continue;
+    selected.push(question);
+    if (selected.length >= targetCount) break;
+  }
+  return selected;
+}
+
 export function selectBossQuestion(filter = {}, random = Math.random) {
   const scoped = selectQuestionCandidates({
     ...filter,
     difficulty: undefined,
-    maxDifficulty: undefined,
   });
   if (!scoped.length) return null;
 
@@ -106,9 +128,9 @@ export function buildQuestionPool(settings = {}, random = Math.random) {
 
   const boss = selectBossQuestion(filter, random);
   const nonBoss = candidates.filter((question) => question.id !== boss?.id && question.type !== "boss");
-  const shuffledNonBoss = shuffleQuestions(nonBoss, random);
+  const diverseNonBoss = selectDiverseQuestions(nonBoss, nonBoss.length, random);
   const targetCount = Math.min(requestedCount, candidates.length + (boss && !candidates.some((question) => question.id === boss.id) ? 1 : 0));
-  const selected = shuffledNonBoss.slice(0, Math.max(0, targetCount - (boss ? 1 : 0)));
+  const selected = diverseNonBoss.slice(0, Math.max(0, targetCount - (boss ? 1 : 0)));
 
   if (boss && selected.length < targetCount) selected.push(boss);
   if (!selected.length && boss) selected.push(boss);
