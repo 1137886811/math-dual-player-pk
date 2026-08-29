@@ -192,6 +192,14 @@ const POINT_LIST = [
     name: "一元二次方程",
   },
   {
+    id: "g9-quadratic-equation-solving",
+    grade: 9,
+    semester: 1,
+    chapterId: "g9-quadratic-equations",
+    parentId: "g9-quadratic-equations",
+    name: "一元二次方程求解",
+  },
+  {
     id: "g9-quadratic-function",
     grade: 9,
     semester: 1,
@@ -199,11 +207,27 @@ const POINT_LIST = [
     name: "二次函数",
   },
   {
+    id: "g9-quadratic-function-properties",
+    grade: 9,
+    semester: 1,
+    chapterId: "g9-quadratic-function",
+    parentId: "g9-quadratic-function",
+    name: "二次函数图象与性质",
+  },
+  {
     id: "g9-circle",
     grade: 9,
     semester: 2,
     chapterId: "g9-circle",
     name: "圆",
+  },
+  {
+    id: "g9-circle-basic-properties",
+    grade: 9,
+    semester: 2,
+    chapterId: "g9-circle",
+    parentId: "g9-circle",
+    name: "圆的基本性质",
   },
 ];
 

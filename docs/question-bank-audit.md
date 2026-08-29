@@ -173,3 +173,13 @@ source?
 - `tests/question-coverage.test.mjs` 验证 14 个叶子全部 GREEN，并对动态方程生成器执行 100 次答案/schema 检查；
 - `scripts/question-bank-report.mjs` 同时输出静态、动态、章节、叶子知识点和覆盖状态。
 
+## 10. 九年级空章节修复（2026-08-29）
+
+设置页反馈九年级显示“当前可用题目：0”，原因是三个九年级章节只有父节点，没有可筛选的叶子知识点。本次在不恢复跨知识点兜底的前提下，新增：
+
+- `g9-quadratic-equation-solving`：一元二次方程求解，4 道；
+- `g9-quadratic-function-properties`：二次函数图象与性质，4 道；
+- `g9-circle-basic-properties`：圆的基本性质，4 道。
+
+当前最新题库为静态 80 道、动态 6 道，共 86 道；17 个可筛选叶子知识点全部为 GREEN，结构校验异常为 0。圆的圆心角/圆周角题已增加独立 SVG 图示，九年级三个章节均可在设置页开始对局。
+

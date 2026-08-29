@@ -61,6 +61,23 @@ export function CoordinateGraph({ graph, label }) {
 }
 
 export function GeometryDiagram({ diagram }) {
+  if (diagram.kind === "circle") {
+    return (
+      <svg className="geometry-diagram" viewBox="0 0 300 180" role="img" aria-label="圆心角与圆周角示意图">
+        <circle cx="150" cy="90" r="62" />
+        <line x1="150" y1="90" x2="96" y2="60" />
+        <line x1="150" y1="90" x2="204" y2="60" />
+        <line x1="96" y1="60" x2="204" y2="60" />
+        <path d="M135 82 A18 18 0 0 1 165 82" />
+        <text x="143" y="108">O</text>
+        <text x="87" y="54">A</text>
+        <text x="207" y="54">B</text>
+        <text x="145" y="43">C</text>
+        <text x="127" y="76">{diagram.centralAngle ?? "?"}°</text>
+      </svg>
+    );
+  }
+
   if (diagram.kind === "parallel") {
     return (
       <svg className="geometry-diagram" viewBox="0 0 300 160" role="img" aria-label="两条平行线与截线">

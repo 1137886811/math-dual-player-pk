@@ -75,7 +75,7 @@ test("question shortage never crosses knowledge points or repeats a question", (
     difficulty: 2,
     questionCount: 15,
   }, () => 0.5);
-  assert.equal(rounds.length, 3);
+  assert.equal(rounds.length, 4);
   assert.equal(new Set(rounds.map((question) => question.id)).size, rounds.length);
   assert.ok(rounds.every((question) => question.primaryKnowledgePointId === "g7-rational-laws"));
 });

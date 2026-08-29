@@ -96,6 +96,7 @@ export function selectBossQuestion(filter = {}, random = Math.random) {
   const scoped = selectQuestionCandidates({
     ...filter,
     difficulty: undefined,
+    maxDifficulty: undefined,
   });
   if (!scoped.length) return null;
 

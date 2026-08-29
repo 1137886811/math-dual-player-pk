@@ -102,6 +102,27 @@ export const KNOWLEDGE_POINT_COVERAGE_REQUIREMENTS = Object.freeze({
     requiredTypes: ["choice", "numeric", "boss"],
     requiresBoss: true,
   }),
+  "g9-quadratic-equation-solving": requirement({
+    requiredDifficulties: [1, 2, 3],
+    requiredDimensions: ["因式分解解方程", "根的判别", "根的计算"],
+    requiredRoles: ["concept", "calculation", "comprehensive"],
+    requiredTypes: ["choice", "numeric", "boss"],
+    requiresBoss: true,
+  }),
+  "g9-quadratic-function-properties": requirement({
+    requiredDifficulties: [1, 2, 3],
+    requiredDimensions: ["顶点与配方", "开口方向", "函数值", "对称轴"],
+    requiredRoles: ["concept", "calculation", "visual", "comprehensive"],
+    requiredTypes: ["choice", "numeric", "boss"],
+    requiresBoss: true,
+  }),
+  "g9-circle-basic-properties": requirement({
+    requiredDifficulties: [1, 2, 3],
+    requiredDimensions: ["半径与直径", "圆心角与圆周角", "直径与弦"],
+    requiredRoles: ["concept", "calculation", "visual", "comprehensive"],
+    requiredTypes: ["choice", "geometry", "trueFalse", "boss"],
+    requiresBoss: true,
+  }),
 });
 
 export function getCoverageRequirement(knowledgePointId) {

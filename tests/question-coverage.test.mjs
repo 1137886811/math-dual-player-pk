@@ -12,7 +12,7 @@ test("every selectable leaf reaches green coverage", () => {
   const report = getCoverageReport();
   assert.equal(report.summary.RED, 0);
   assert.equal(report.summary.YELLOW, 0);
-  assert.ok(report.rows.length >= 14);
+  assert.ok(report.rows.length >= 17);
   assert.ok(report.rows.every((row) => row.status === "GREEN"));
 });
 
@@ -60,6 +60,6 @@ test("selector sees static and generated questions in the same canonical scope",
   assert.ok(candidates.some((question) => question.sourceType === "generated"));
   assert.equal(new Set(candidates.map((question) => question.id)).size, candidates.length);
   assert.ok(candidates.every((question) => question.grade === 7 && question.chapterId === "g7-linear-equations"));
-  assert.equal(ALL_QUESTIONS.length, 74);
+  assert.equal(ALL_QUESTIONS.length, 86);
 });
 
