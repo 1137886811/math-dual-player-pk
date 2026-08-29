@@ -82,6 +82,44 @@ export function GeometryDiagram({ diagram }) {
     );
   }
 
+  if (diagram.kind === "diameter") {
+    return (
+      <svg className="geometry-diagram" viewBox="20 0 260 175" preserveAspectRatio="xMidYMid meet" role="img" aria-label="直径所对圆周角示意图">
+        <circle className="diagram-outline" cx="150" cy="86" r="70" />
+        <line x1="80" y1="86" x2="220" y2="86" />
+        <line x1="80" y1="86" x2="150" y2="24" />
+        <line x1="220" y1="86" x2="150" y2="24" />
+        <path d="M137 36 L150 49 L163 36" />
+        <circle className="diagram-point" cx="80" cy="86" r="5" />
+        <circle className="diagram-point" cx="220" cy="86" r="5" />
+        <circle className="diagram-point" cx="150" cy="24" r="5" />
+        <text x="69" y="110">A</text>
+        <text x="221" y="110">B</text>
+        <text x="145" y="18">C</text>
+        <text x="132" y="78">90°</text>
+      </svg>
+    );
+  }
+
+  if (diagram.kind === "cyclicQuadrilateral") {
+    return (
+      <svg className="geometry-diagram" viewBox="20 0 260 175" preserveAspectRatio="xMidYMid meet" role="img" aria-label="圆内接四边形示意图">
+        <circle className="diagram-outline" cx="150" cy="86" r="70" />
+        <path d="M96 38 L204 48 L211 126 L89 128 Z" />
+        <circle className="diagram-point" cx="96" cy="38" r="5" />
+        <circle className="diagram-point" cx="204" cy="48" r="5" />
+        <circle className="diagram-point" cx="211" cy="126" r="5" />
+        <circle className="diagram-point" cx="89" cy="128" r="5" />
+        <text x="82" y="30">A</text>
+        <text x="207" y="40">B</text>
+        <text x="215" y="145">C</text>
+        <text x="67" y="147">D</text>
+        <text x="106" y="64">∠A</text>
+        <text x="176" y="113">∠C</text>
+      </svg>
+    );
+  }
+
   if (diagram.kind === "parallel") {
     return (
       <svg className="geometry-diagram" viewBox="12 0 278 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="两条平行线与截线">
@@ -196,7 +234,7 @@ export function QuestionVisual({ question }) {
           <NumberLine min={question.min} max={question.max} step={question.step} />
         </QuestionFigure>
       )}
-      {question.type === "geometry" && (
+      {question.diagram && (
         <QuestionFigure type="geometry">
           <GeometryDiagram diagram={question.diagram} />
         </QuestionFigure>

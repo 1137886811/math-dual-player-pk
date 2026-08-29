@@ -1,4 +1,5 @@
 import { CHAPTERS, KNOWLEDGE_POINTS } from "./knowledgePoints.js";
+import { STOCK_QUESTION_ADDITIONS } from "./questionAdditions.js";
 
 // 保留旧版本的算式数据，便于后续继续编辑或迁移旧题。
 export const LEGACY_ITEMS = [
@@ -819,7 +820,7 @@ const ADDITIONAL_QUESTIONS = [
   },
 ];
 
-const ALL_RAW_QUESTIONS = [...RAW_QUESTIONS, ...ADDITIONAL_QUESTIONS];
+const ALL_RAW_QUESTIONS = [...RAW_QUESTIONS, ...ADDITIONAL_QUESTIONS, ...STOCK_QUESTION_ADDITIONS];
 
 const QUESTION_METADATA = Object.freeze({
   "choice-integers-01": { grade: 7, semester: 1, chapterId: "g7-rational-numbers", primaryKnowledgePointId: "g7-rational-operations" },
@@ -1006,13 +1007,15 @@ const ALL_QUESTION_METADATA = Object.freeze({
 });
 
 export const QUESTIONS = Object.freeze(ALL_RAW_QUESTIONS.map((question) => {
-  const metadata = ALL_QUESTION_METADATA[question.id];
+  const metadata = ALL_QUESTION_METADATA[question.id] ?? question;
   const point = KNOWLEDGE_POINTS[metadata?.primaryKnowledgePointId];
   if (!metadata || !point) throw new Error(`Question ${question.id} has incomplete knowledge metadata`);
+  const coverageMetadata = QUESTION_COVERAGE_METADATA[question.id] ?? {};
   return Object.freeze({
     ...question,
     ...metadata,
-    ...(QUESTION_COVERAGE_METADATA[question.id] ?? {}),
+    ...coverageMetadata,
+    questionSignature: question.questionSignature ?? question.templateId ?? coverageMetadata.templateId ?? question.id,
     grade: point.grade,
     chapterId: point.chapterId,
     topic: KNOWLEDGE_POINTS[metadata.primaryKnowledgePointId]?.name,

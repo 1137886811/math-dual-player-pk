@@ -16,7 +16,7 @@ const FIGURE_TYPE_LABELS = {
 };
 
 function renderFigure(question) {
-  if (question.type === "geometry") {
+  if (question.diagram) {
     return (
       <QuestionFigure type="geometry">
         <GeometryDiagram diagram={question.diagram} />
@@ -46,15 +46,24 @@ function renderFigure(question) {
   );
 }
 
+function figureLabel(question) {
+  if (question.diagram) return FIGURE_TYPE_LABELS.geometry;
+  return FIGURE_TYPE_LABELS[question.type] ?? question.type;
+}
+
 export default function QuestionFigureAudit() {
   const [type, setType] = useState(FIGURE_TYPES[0]);
-  const questions = useMemo(
-    () => ALL_QUESTIONS.filter((question) => (
-      ["geometry", "numberLine", "graphChoice"].includes(question.type)
-      && (type === FIGURE_TYPES[0] || question.type === type)
-    )),
-    [type],
-  );
+  const allFigureQuestions = useMemo(() => ALL_QUESTIONS.filter((question) => (
+    ["numberLine", "graphChoice"].includes(question.type) || question.diagram
+  )), []);
+  const questions = useMemo(() => allFigureQuestions.filter((question) => {
+    if (type === FIGURE_TYPES[0]) return true;
+    if (type === "geometry") return Boolean(question.diagram);
+    return question.type === type;
+  }), [allFigureQuestions, type]);
+  const geometryCount = allFigureQuestions.filter((question) => question.diagram).length;
+  const numberLineCount = allFigureQuestions.filter((question) => question.type === "numberLine").length;
+  const graphCount = allFigureQuestions.filter((question) => question.type === "graphChoice").length;
 
   return (
     <main className="question-figure-audit-page math-motif">
@@ -73,7 +82,7 @@ export default function QuestionFigureAudit() {
       <section className="figure-audit-toolbar">
         <div>
           <strong>共 {questions.length} 道题图</strong>
-          <span>几何 3 · 数轴 2 · 函数坐标图 3</span>
+          <span>几何 {geometryCount} · 数轴 {numberLineCount} · 函数坐标图 {graphCount}</span>
         </div>
         <label>
           图形类型
@@ -96,7 +105,7 @@ export default function QuestionFigureAudit() {
                   <strong>{question.id}</strong>
                   <span>{gradeLabel(question.grade)} · {chapter?.name ?? question.chapterId}</span>
                 </div>
-                <span className="figure-audit-type">{FIGURE_TYPE_LABELS[question.type]}</span>
+                <span className="figure-audit-type">{figureLabel(question)}</span>
               </header>
               <h2>{question.prompt}</h2>
               <p className="figure-audit-point">知识点：{point?.name ?? question.primaryKnowledgePointId}</p>

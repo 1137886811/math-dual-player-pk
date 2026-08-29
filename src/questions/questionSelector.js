@@ -7,6 +7,7 @@ import {
   normalizeSettings,
   resolveKnowledgePointId,
 } from "./knowledgePoints.js";
+import { getEffectiveQuestionCount, getQuestionSignature } from "./questionStock.js";
 
 function uniqueQuestions(questions) {
   return [...new Map(questions.map((question) => [question.id, question])).values()];
@@ -74,20 +75,14 @@ export function selectDiverseQuestions(questions, count, random = Math.random) {
   if (!targetCount) return [];
   const shuffled = shuffleQuestions(questions, random);
   const selected = [];
-  const usedTemplates = new Set();
+  const usedSignatures = new Set();
 
   for (const question of shuffled) {
-    const templateId = question.templateId ?? question.id;
-    if (usedTemplates.has(templateId)) continue;
+    const signature = getQuestionSignature(question);
+    if (usedSignatures.has(signature)) continue;
     selected.push(question);
-    usedTemplates.add(templateId);
+    usedSignatures.add(signature);
     if (selected.length >= targetCount) return selected;
-  }
-
-  for (const question of shuffled) {
-    if (selected.some((selectedQuestion) => selectedQuestion.id === question.id)) continue;
-    selected.push(question);
-    if (selected.length >= targetCount) break;
   }
   return selected;
 }
@@ -112,7 +107,7 @@ export function questionInventory(filter = {}) {
 }
 
 export function availableQuestionCount(filter = {}) {
-  return questionInventory(filter).length;
+  return getEffectiveQuestionCount(questionInventory(filter));
 }
 
 export function buildQuestionPool(settings = {}, random = Math.random) {
@@ -128,10 +123,23 @@ export function buildQuestionPool(settings = {}, random = Math.random) {
   if (!candidates.length) return [];
 
   const boss = selectBossQuestion(filter, random);
-  const nonBoss = candidates.filter((question) => question.id !== boss?.id && question.type !== "boss");
-  const diverseNonBoss = selectDiverseQuestions(nonBoss, nonBoss.length, random);
-  const targetCount = Math.min(requestedCount, candidates.length + (boss && !candidates.some((question) => question.id === boss.id) ? 1 : 0));
-  const selected = diverseNonBoss.slice(0, Math.max(0, targetCount - (boss ? 1 : 0)));
+  const bossSignature = boss ? getQuestionSignature(boss) : null;
+  const nonBoss = candidates.filter((question) => (
+    question.id !== boss?.id
+    && question.type !== "boss"
+    && getQuestionSignature(question) !== bossSignature
+  ));
+  const bossAddsUniqueStructure = Boolean(
+    boss && !candidates.some((question) => getQuestionSignature(question) === bossSignature),
+  );
+  const poolEffectiveCount = getEffectiveQuestionCount(candidates) + (bossAddsUniqueStructure ? 1 : 0);
+  const targetCount = Math.min(requestedCount, poolEffectiveCount);
+  const diverseNonBoss = selectDiverseQuestions(
+    nonBoss,
+    Math.max(0, targetCount - (boss ? 1 : 0)),
+    random,
+  );
+  const selected = [...diverseNonBoss];
 
   if (boss && selected.length < targetCount) selected.push(boss);
   if (!selected.length && boss) selected.push(boss);

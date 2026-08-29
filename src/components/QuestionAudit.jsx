@@ -41,6 +41,7 @@ function CoverageRow({ row }) {
       <div className="audit-coverage-metrics">
         <span>静态 {row.staticCount}</span>
         <span>动态 {row.generatedCount}</span>
+        <span>有效结构 {row.effectiveUniqueCount}/10+</span>
         <span>模板 {row.templateCount}/{row.requirement.minTemplates}+</span>
         <span>题型 {row.types.length}/{row.requirement.minDistinctTypes}+</span>
         <span>Boss {row.bossCount}</span>

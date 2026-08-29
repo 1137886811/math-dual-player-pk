@@ -81,6 +81,7 @@ function makeGeneratedQuestion({ id, prompt, answer, difficulty, dimension, role
     secondaryKnowledgePointIds: [],
     topic: "一元一次方程求解",
     templateId,
+    questionSignature: templateId,
     skillDimension: dimension,
     contentRole: role,
     sourceType: "generated",

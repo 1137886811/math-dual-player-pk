@@ -75,7 +75,7 @@ test("question shortage never crosses knowledge points or repeats a question", (
     difficulty: 2,
     questionCount: 15,
   }, () => 0.5);
-  assert.equal(rounds.length, 4);
+  assert.equal(rounds.length, 10);
   assert.equal(new Set(rounds.map((question) => question.id)).size, rounds.length);
   assert.ok(rounds.every((question) => question.primaryKnowledgePointId === "g7-rational-laws"));
 });
@@ -96,7 +96,7 @@ test("selectQuestions filters before shuffling and never repeats", () => {
     knowledgePointId: "g7-rational-operations",
     count: 10,
   }, () => 0.25);
-  assert.equal(questions.length, 6);
+  assert.equal(questions.length, 10);
   assert.equal(new Set(questions.map((question) => question.id)).size, questions.length);
   assert.ok(questions.every((question) => question.primaryKnowledgePointId === "g7-rational-operations"));
 });

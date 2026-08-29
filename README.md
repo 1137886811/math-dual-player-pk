@@ -8,6 +8,7 @@
 - `src/game/config.js`：回合、计分、默认设置和课堂模式配置。
 - `src/game/engine.js`：单一可信游戏状态、reducer、回合生成和统计。
 - `src/questions/questionBank.js`：向后兼容的旧算式题和可扩展初中题型 Schema。
+- `src/questions/questionAdditions.js`：本轮补齐库存的原创/参数化改编题，按知识点和能力维度组织。
 - `src/questions/questionCatalog.js`：合并静态题与动态生成题的统一题目目录。
 - `src/questions/questionGenerators.js`：经过 Schema 校验的一元一次方程参数化生成器。
 - `src/questions/coverageConfig.js` / `src/questions/coverageReport.js`：知识点题型、模板、能力维度和难度覆盖要求及报告。
@@ -21,7 +22,9 @@
 - `src/styles.css`：已整理为可读格式的页面样式。
 - `docs/question-bank-audit.md`：题库错配审计、迁移结果和验收记录。
 - `docs/question-coverage-report.md`：补题前的逐知识点覆盖基线报告。
+- `docs/question-stock-shortage.md` / `docs/question-stock-after.md`：有效结构库存的补题前短缺清单与补题后明细。
 - `scripts/question-bank-report.mjs`：输出年级、章节、知识点库存和稀疏知识点统计。
+- `scripts/question-stock-audit.mjs`：按 `questionSignature` 扫描正式叶子知识点库存。
 - `assets/`：从原站下载的构建资源，用于核对原页面。
 - `standalone.html`：直接引用原站构建资源的静态副本。
 - `original-index.html`：原站入口 HTML 的原始下载副本。
@@ -55,7 +58,7 @@ node scripts/question-bank-report.mjs
 
 ## 游戏范围
 
-当前版本以轻电竞课堂竞技场为核心，支持经典 PK、极速 PK、Combo、双倍积分、图形挑战、神秘回合和 Final Boss。题库当前包含 80 道静态题和 6 道动态题，覆盖七至九年级已登记的 17 个叶子知识点；九年级的一元二次方程、二次函数和圆章节均已配置题目，并记录每道题的知识点与解析用于结算复盘。
+当前版本以轻电竞课堂竞技场为核心，支持经典 PK、极速 PK、Combo、双倍积分、图形挑战、神秘回合和 Final Boss。题库当前包含 180 道静态题和 6 道动态题，覆盖七至九年级已登记的 17 个叶子知识点；每个正式知识点按独立题目结构至少可组成 10 题，默认“标准”难度也可组成 10 题，并记录每道题的知识点、能力维度与解析用于结算复盘。
 
 ## 恢复范围
 

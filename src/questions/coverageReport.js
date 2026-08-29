@@ -2,6 +2,7 @@ import { CHAPTERS, KNOWLEDGE_POINTS, gradeLabel } from "./knowledgePoints.js";
 import { ALL_QUESTIONS } from "./questionCatalog.js";
 import { QUESTION_GENERATORS } from "./questionGenerators.js";
 import { getCoverageRequirement } from "./coverageConfig.js";
+import { getQuestionStockMetrics } from "./questionStock.js";
 
 const leafPoints = () => Object.values(KNOWLEDGE_POINTS).filter((point) => point.parentId);
 
@@ -18,6 +19,7 @@ export function getCoverageReport({ questions = ALL_QUESTIONS, generators = QUES
     const pointQuestions = questions.filter((question) => question.primaryKnowledgePointId === point.id);
     const staticQuestions = pointQuestions.filter((question) => question.sourceType !== "generated");
     const generatedQuestions = pointQuestions.filter((question) => question.sourceType === "generated");
+    const stock = getQuestionStockMetrics(pointQuestions);
     const types = [...new Set(pointQuestions.map((question) => question.type))];
     const templates = [...new Set(pointQuestions.map((question) => question.templateId).filter(Boolean))];
     const dimensions = [...new Set(pointQuestions.map((question) => question.skillDimension).filter(Boolean))];
@@ -31,6 +33,7 @@ export function getCoverageReport({ questions = ALL_QUESTIONS, generators = QUES
     const bossCount = pointQuestions.filter((question) => question.type === "boss").length;
     const hardFailures = [
       pointQuestions.length === 0,
+      stock.effectiveUniqueCount < 10,
       types.length < requirement.minDistinctTypes,
       dimensions.length === 0,
       missingDimensions.length > 0,
@@ -54,6 +57,8 @@ export function getCoverageReport({ questions = ALL_QUESTIONS, generators = QUES
       chapterName: chapter?.name ?? point.chapterId,
       staticCount: staticQuestions.length,
       generatedCount: generatedQuestions.length,
+      effectiveUniqueCount: stock.effectiveUniqueCount,
+      stock,
       generatorCount,
       totalCount: pointQuestions.length,
       types,

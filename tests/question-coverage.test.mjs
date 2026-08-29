@@ -6,7 +6,8 @@ import { ALL_QUESTIONS } from "../src/questions/questionCatalog.js";
 import { getCoverageReport } from "../src/questions/coverageReport.js";
 import { validateQuestionBank } from "../src/questions/questionBankValidation.js";
 import { generateLinearEquationQuestion, generateLinearEquationSample } from "../src/questions/questionGenerators.js";
-import { buildQuestionPool, selectQuestionCandidates } from "../src/questions/questionSelector.js";
+import { availableQuestionCount, buildQuestionPool, selectQuestionCandidates } from "../src/questions/questionSelector.js";
+import { getEffectiveQuestionCount } from "../src/questions/questionStock.js";
 
 test("every selectable leaf reaches green coverage", () => {
   const report = getCoverageReport();
@@ -50,6 +51,22 @@ test("each leaf game pool stays scoped, unique, and template-diverse", () => {
   }
 });
 
+test("every leaf can assemble ten distinct questions at standard difficulty", () => {
+  const leaves = Object.values(KNOWLEDGE_POINTS).filter((point) => point.parentId);
+  for (const point of leaves) {
+    const filter = {
+      grade: point.grade,
+      chapterId: point.chapterId,
+      knowledgePointId: point.id,
+      maxDifficulty: 2,
+    };
+    assert.ok(availableQuestionCount(filter) >= 10, point.id);
+    const rounds = buildQuestionPool({ ...filter, questionCount: 10 }, () => 0.37);
+    assert.equal(rounds.length, 10, point.id);
+    assert.equal(getEffectiveQuestionCount(rounds), 10, point.id);
+  }
+});
+
 test("selector sees static and generated questions in the same canonical scope", () => {
   const candidates = selectQuestionCandidates({
     grade: "七年级",
@@ -60,6 +77,6 @@ test("selector sees static and generated questions in the same canonical scope",
   assert.ok(candidates.some((question) => question.sourceType === "generated"));
   assert.equal(new Set(candidates.map((question) => question.id)).size, candidates.length);
   assert.ok(candidates.every((question) => question.grade === 7 && question.chapterId === "g7-linear-equations"));
-  assert.equal(ALL_QUESTIONS.length, 86);
+  assert.equal(ALL_QUESTIONS.length, 186);
 });
 
