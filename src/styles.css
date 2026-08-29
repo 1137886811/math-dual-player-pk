@@ -15,6 +15,18 @@
   --red: #ff6b7a;
   --blue: #62a8ff;
   --green: #63e6a1;
+
+  /* Shared typography scale: keep classroom-facing information readable. */
+  --type-hero: clamp(30px, calc(1.4vw + 10px), 42px);
+  --type-title: clamp(22px, calc(0.8vw + 12px), 28px);
+  --type-section: clamp(18px, calc(0.55vw + 12px), 23px);
+  --type-body: clamp(15px, calc(0.3vw + 12px), 18px);
+  --type-meta: clamp(14px, calc(0.25vw + 11px), 16px);
+  --type-label: clamp(13px, calc(0.18vw + 11px), 15px);
+  --type-challenge: clamp(16px, calc(0.3vw + 12px), 18px);
+  --type-round: clamp(28px, calc(0.65vw + 19px), 32px);
+  --type-score: clamp(36px, calc(1.4vw + 15px), 48px);
+  --type-option: clamp(18px, calc(0.35vw + 13px), 22px);
 }
 
 * {
@@ -826,13 +838,15 @@ button:disabled {
 }
 
 .header-brand strong {
-  font-size: 11px;
+  font-size: var(--type-label);
+  font-weight: 700;
 }
 
 .header-brand small {
   margin-top: 2px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--type-meta);
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -845,22 +859,40 @@ button:disabled {
   gap: 13px;
   overflow: hidden;
   color: #dbe8f7;
-  font-size: 14px;
+  font-size: var(--type-body);
   font-weight: 700;
   white-space: nowrap;
 }
 
+.round-line > span:first-child {
+  flex: 0 0 auto;
+  color: var(--text);
+  font-size: var(--type-round);
+  font-weight: 900;
+  line-height: 1;
+}
+
 .round-line > span:nth-last-child(2) {
-  color: var(--muted);
+  color: #dbe8f7;
+  font-size: var(--type-section);
+  font-weight: 800;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.round-line > span:last-child {
+  flex: 0 0 auto;
+  color: var(--amber);
+  font-size: var(--type-label);
+  letter-spacing: 0.05em;
 }
 
 .header-round-info > small {
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-meta);
+  font-weight: 600;
 }
 
 .round-pill {
@@ -868,7 +900,7 @@ button:disabled {
   color: #071526;
   background: var(--amber);
   border-radius: 5px;
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -897,7 +929,7 @@ button:disabled {
 
 .header-timer strong {
   font-variant-numeric: tabular-nums;
-  font-size: 19px;
+  font-size: var(--type-title);
 }
 
 .header-timer.danger {
@@ -921,7 +953,7 @@ button:disabled {
   border: 1px solid #3b5674;
   border-radius: 8px;
   padding: 9px 12px;
-  font-size: 12px;
+  font-size: var(--type-meta);
   font-weight: 800;
 }
 
@@ -1020,8 +1052,9 @@ button:disabled {
 
 .player-code {
   color: var(--muted);
-  font-size: 9px;
-  font-weight: 900;
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .player-identity h2 {
@@ -1040,15 +1073,16 @@ button:disabled {
 .player-score small {
   display: block;
   color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .player-score strong {
   display: block;
   margin-top: 1px;
   color: var(--amber);
-  font-size: 31px;
+  font-size: var(--type-score);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -1058,14 +1092,16 @@ button:disabled {
   gap: 5px;
   margin-top: 17px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--type-meta);
+  font-weight: 600;
 }
 
 .player-stats-row b {
   display: block;
   margin-top: 3px;
   color: #e5f1fd;
-  font-size: 13px;
+  font-size: var(--type-body);
+  font-weight: 800;
 }
 
 .hp-line {
@@ -1076,11 +1112,13 @@ button:disabled {
 .combo-strip {
   justify-content: space-between;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--type-meta);
+  font-weight: 600;
 }
 
 .hp-label b {
   color: var(--green);
+  font-size: var(--type-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1110,6 +1148,10 @@ button:disabled {
   background: #0c1729;
   border: 1px solid #223753;
   border-radius: 7px;
+}
+
+.combo-strip span:last-child {
+  color: #d8e5f2;
 }
 
 .combo-strip .combo-active {
@@ -1146,7 +1188,7 @@ button:disabled {
   background: #1a2b46;
   border: 1px solid #3b5778;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: var(--type-option);
   font-weight: 700;
   transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
 }
@@ -1181,7 +1223,7 @@ button:disabled {
   color: var(--cyan);
   border: 1px solid currentColor;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -1192,7 +1234,7 @@ button:disabled {
 .boolean-controls .answer-option {
   min-height: 70px;
   justify-content: center;
-  font-size: 16px;
+  font-size: var(--type-section);
 }
 
 .boolean-controls .correct-choice .option-letter {
@@ -1208,7 +1250,7 @@ button:disabled {
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--type-body);
   font-weight: 800;
 }
 
@@ -1220,6 +1262,8 @@ button:disabled {
   border: 1px solid #3b5778;
   border-radius: 8px;
   padding: 12px;
+  font-size: var(--type-body);
+  font-weight: 700;
   outline: 0;
 }
 
@@ -1242,7 +1286,7 @@ button:disabled {
   justify-content: space-between;
   gap: 10px;
   color: var(--cyan);
-  font-size: 11px;
+  font-size: var(--type-label);
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1254,7 +1298,7 @@ button:disabled {
   background: transparent;
   border: 1px solid #3b5674;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: var(--type-label);
   font-weight: 800;
 }
 
@@ -1282,7 +1326,7 @@ button:disabled {
   background: #1b304d;
   border: 1px solid #456486;
   border-radius: 7px;
-  font-size: 15px;
+  font-size: var(--type-body);
   font-weight: 900;
 }
 
@@ -1350,7 +1394,7 @@ button:disabled {
 .number-ticks text {
   fill: #9cb1c8;
   text-anchor: middle;
-  font-size: 11px;
+  font-size: var(--type-caption);
 }
 
 .number-marker {
@@ -1398,7 +1442,7 @@ button:disabled {
 
 .coordinate-graph text {
   fill: #9cb1c8;
-  font-size: 10px;
+  font-size: var(--type-caption);
 }
 
 .geometry-diagram {
@@ -1415,7 +1459,7 @@ button:disabled {
 
 .geometry-diagram text {
   fill: #e8f5ff;
-  font-size: 14px;
+  font-size: var(--type-body);
   font-weight: 700;
 }
 
@@ -1435,7 +1479,7 @@ button:disabled {
   background: #0b1628;
   border: 1px dashed #3b5778;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: var(--type-meta);
 }
 
 .ordered-preview small {
@@ -1451,7 +1495,7 @@ button:disabled {
 .ordering-options .answer-option {
   min-height: 35px;
   padding: 6px 8px;
-  font-size: 10px;
+  font-size: var(--type-body);
 }
 
 .ordering-actions {
@@ -1485,12 +1529,14 @@ button:disabled {
 
 .player-feedback strong {
   color: var(--green);
-  font-size: 12px;
+  font-size: var(--type-section);
+  font-weight: 900;
 }
 
 .player-feedback span {
   color: #d8e5f2;
-  font-size: 10px;
+  font-size: var(--type-body);
+  font-weight: 600;
 }
 
 .feedback-wrong {
@@ -1541,7 +1587,7 @@ button:disabled {
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -1573,7 +1619,7 @@ button:disabled {
   align-items: center;
   gap: 8px;
   color: var(--cyan);
-  font-size: 10px;
+  font-size: var(--type-challenge);
   font-weight: 900;
 }
 
@@ -1585,7 +1631,7 @@ button:disabled {
   color: #071526;
   background: var(--cyan);
   border-radius: 5px;
-  font-size: 14px;
+  font-size: var(--type-body);
 }
 
 .question-difficulty {
@@ -1597,8 +1643,8 @@ button:disabled {
   max-width: 100%;
   margin: 0;
   color: #f8fcff;
-  font-size: clamp(20px, 2.2vw, 34px);
-  line-height: 1.28;
+  font-size: clamp(26px, calc(1.25vw + 15px), 40px);
+  line-height: 1.22;
 }
 
 .question-visual.type-boss h2 {
@@ -1609,7 +1655,7 @@ button:disabled {
 .ordering-hint,
 .boss-equation-mark {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--type-meta);
 }
 
 .boss-equation-mark {
@@ -1626,8 +1672,8 @@ button:disabled {
   text-align: left;
   background: #111f34;
   border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: var(--type-meta);
+  line-height: 1.55;
 }
 
 .arena-scoreboard {
@@ -1643,13 +1689,14 @@ button:disabled {
 .arena-score {
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-body);
   font-weight: 700;
 }
 
 .arena-score strong {
   color: var(--amber);
-  font-size: 24px;
+  font-size: var(--type-title);
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1666,7 +1713,7 @@ button:disabled {
   align-items: center;
   gap: 7px;
   color: var(--amber);
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 900;
 }
 
@@ -1688,7 +1735,7 @@ button:disabled {
   gap: 4px;
   color: var(--green);
   text-align: center;
-  font-size: 11px;
+  font-size: var(--type-meta);
   z-index: 1;
 }
 
@@ -1707,7 +1754,7 @@ button:disabled {
 
 .pre-match-stage span {
   color: var(--cyan);
-  font-size: 12px;
+  font-size: var(--type-label);
   letter-spacing: 0.2em;
 }
 
@@ -1745,7 +1792,7 @@ button:disabled {
 
 .overlay-kicker {
   color: var(--cyan);
-  font-size: 12px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -1757,7 +1804,8 @@ button:disabled {
 
 .round-overlay-card > span:last-child {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--type-body);
+  font-weight: 600;
 }
 
 .boss-intro-overlay .round-overlay-card {
@@ -1781,7 +1829,7 @@ button:disabled {
 
 .pause-overlay span {
   color: var(--amber);
-  font-size: 14px;
+  font-size: var(--type-meta);
   letter-spacing: 0.2em;
 }
 
@@ -1792,6 +1840,7 @@ button:disabled {
 
 .pause-overlay small {
   color: var(--muted);
+  font-size: var(--type-body);
 }
 
 .result-toast {
@@ -1818,18 +1867,18 @@ button:disabled {
 
 .result-toast > span {
   color: var(--green);
-  font-size: 9px;
+  font-size: var(--type-label);
   font-weight: 900;
   letter-spacing: 0.15em;
 }
 
 .result-toast strong {
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 
 .result-toast small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-meta);
 }
 
 .boss-result-toast {
@@ -1865,7 +1914,7 @@ button:disabled {
 
 .result-kicker {
   color: var(--cyan);
-  font-size: 11px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -1877,6 +1926,7 @@ button:disabled {
 .result-hero p {
   margin: 0;
   color: var(--muted);
+  font-size: var(--type-body);
 }
 
 .result-scoreboard {
@@ -1911,7 +1961,7 @@ button:disabled {
 
 .result-player-label {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -1919,14 +1969,14 @@ button:disabled {
   display: block;
   margin: 7px 0 1px;
   color: var(--amber);
-  font-size: 48px;
+  font-size: var(--type-score);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .result-player h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--type-section);
 }
 
 .result-vs {
@@ -1964,13 +2014,13 @@ button:disabled {
 
 .result-stats-grid span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--type-meta);
 }
 
 .result-stats-grid strong {
   margin-top: 4px;
   color: #e9f5ff;
-  font-size: 15px;
+  font-size: var(--type-body);
 }
 
 .result-section {
@@ -1983,7 +2033,7 @@ button:disabled {
 
 .result-section-heading > span {
   color: var(--cyan);
-  font-size: 9px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
@@ -2006,13 +2056,13 @@ button:disabled {
   grid-template-columns: 1.5fr 1fr 1fr;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: var(--type-meta);
 }
 
 .knowledge-head {
   color: var(--muted);
   background: #0c1729;
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 800;
 }
 
@@ -2045,20 +2095,20 @@ button:disabled {
 }
 
 .wrong-item b {
-  font-size: 13px;
+  font-size: var(--type-body);
 }
 
 .wrong-side {
   flex: 0 0 auto;
   color: var(--red);
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 900;
 }
 
 .wrong-item p {
   margin: 7px 0 3px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-meta);
 }
 
 .wrong-item em {
@@ -2073,7 +2123,7 @@ button:disabled {
 .wrong-item small,
 .empty-review {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-meta);
 }
 
 .empty-review {
@@ -2096,7 +2146,7 @@ button:disabled {
 .result-footnote {
   color: #667c96;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--type-label);
 }
 
 /* Give large classroom displays enough type and control size to use the available space. */
@@ -2113,26 +2163,26 @@ button:disabled {
   }
 
   .header-brand strong {
-    font-size: 14px;
+    font-size: var(--type-label);
   }
 
   .header-brand small {
-    font-size: 12px;
+    font-size: var(--type-meta);
   }
 
   .round-line {
     gap: 16px;
-    font-size: 17px;
+    font-size: var(--type-body);
   }
 
   .round-pill {
     padding: 6px 10px;
-    font-size: 12px;
+    font-size: var(--type-label);
   }
 
   .header-round-info > small {
     margin-top: 6px;
-    font-size: 13px;
+    font-size: var(--type-meta);
   }
 
   .header-timer {
@@ -2146,7 +2196,7 @@ button:disabled {
 
   .header-actions button {
     padding: 11px 16px;
-    font-size: 14px;
+    font-size: var(--type-meta);
   }
 
   .battle-layout {
@@ -2170,30 +2220,30 @@ button:disabled {
   }
 
   .player-code {
-    font-size: 13px;
+    font-size: var(--type-label);
   }
 
   .player-identity h2 {
     max-width: 190px;
-    font-size: 24px;
+    font-size: var(--type-section);
   }
 
   .player-score small {
-    font-size: 13px;
+    font-size: var(--type-label);
   }
 
   .player-score strong {
-    font-size: 42px;
+    font-size: var(--type-score);
   }
 
   .player-stats-row {
     margin-top: 20px;
-    font-size: 14px;
+    font-size: var(--type-meta);
   }
 
   .player-stats-row b {
     margin-top: 5px;
-    font-size: 19px;
+    font-size: var(--type-body);
   }
 
   .hp-line {
@@ -2202,11 +2252,11 @@ button:disabled {
 
   .hp-label,
   .combo-strip {
-    font-size: 14px;
+    font-size: var(--type-meta);
   }
 
   .hp-label b {
-    font-size: 15px;
+    font-size: var(--type-label);
   }
 
   .hp-track {
@@ -2223,19 +2273,19 @@ button:disabled {
     min-height: 88px;
     padding: 14px;
     gap: 12px;
-    font-size: 19px;
+    font-size: var(--type-option);
   }
 
   .option-letter {
     width: 33px;
     height: 33px;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: var(--type-label);
   }
 
   .boolean-controls .answer-option {
     min-height: 100px;
-    font-size: 23px;
+    font-size: var(--type-section);
   }
 
   .graph-options .answer-option {
@@ -2246,28 +2296,28 @@ button:disabled {
   .number-line-answer,
   .ordering-controls {
     width: 100%;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
 
   .numeric-controls label {
     gap: 12px;
-    font-size: 20px;
+    font-size: var(--type-section);
   }
 
   .numeric-controls input {
     min-height: 64px;
     padding: 16px;
-    font-size: 20px;
+    font-size: var(--type-body);
   }
 
   .virtual-keyboard-heading {
     min-height: 34px;
-    font-size: 14px;
+    font-size: var(--type-label);
   }
 
   .keyboard-toggle {
     padding: 6px 10px;
-    font-size: 13px;
+    font-size: var(--type-label);
   }
 
   .virtual-keyboard {
@@ -2277,14 +2327,14 @@ button:disabled {
 
   .virtual-key {
     min-height: 54px;
-    font-size: 20px;
+    font-size: var(--type-body);
   }
 
   .numeric-controls > button,
   .number-line-answer > button {
     min-height: 58px;
     margin-top: 14px;
-    font-size: 18px;
+    font-size: var(--type-body);
   }
 
   .number-line-answer .number-line {
@@ -2292,7 +2342,7 @@ button:disabled {
   }
 
   .number-ticks text {
-    font-size: 14px;
+    font-size: var(--type-label);
   }
 
   .ordering-controls {
@@ -2302,7 +2352,7 @@ button:disabled {
   .ordered-preview {
     min-height: 62px;
     padding: 10px;
-    font-size: 15px;
+    font-size: var(--type-meta);
   }
 
   .ordering-options {
@@ -2312,7 +2362,7 @@ button:disabled {
   .ordering-options .answer-option {
     min-height: 48px;
     padding: 8px 10px;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
 
   .ordering-actions {
@@ -2321,7 +2371,7 @@ button:disabled {
 
   .ordering-actions button {
     min-height: 50px;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
 
   .question-arena {
@@ -2330,7 +2380,7 @@ button:disabled {
   }
 
   .arena-topline {
-    font-size: 11px;
+    font-size: var(--type-label);
   }
 
   .question-visual {
@@ -2343,29 +2393,29 @@ button:disabled {
 
   .question-kicker {
     gap: 10px;
-    font-size: 13px;
+    font-size: var(--type-challenge);
   }
 
   .question-icon {
     width: 32px;
     height: 32px;
-    font-size: 20px;
+    font-size: var(--type-body);
   }
 
   .question-visual h2 {
-    font-size: clamp(28px, 3vw, 48px);
+    font-size: clamp(28px, calc(1.25vw + 15px), 40px);
     line-height: 1.2;
   }
 
   .graph-preview-label,
   .ordering-hint,
   .boss-equation-mark {
-    font-size: 14px;
+    font-size: var(--type-meta);
   }
 
   .preview-steps {
     padding: 15px 15px 15px 38px;
-    font-size: 15px;
+    font-size: var(--type-meta);
   }
 
   .arena-scoreboard {
@@ -2376,16 +2426,16 @@ button:disabled {
 
   .arena-score {
     gap: 10px;
-    font-size: 13px;
+    font-size: var(--type-body);
   }
 
   .arena-score strong {
-    font-size: 31px;
+    font-size: var(--type-title);
   }
 
   .versus-core {
     gap: 9px;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
 
   .versus-core span {
@@ -2394,7 +2444,7 @@ button:disabled {
 
   .round-answer-summary {
     margin-top: 12px;
-    font-size: 14px;
+    font-size: var(--type-meta);
   }
 
   .result-screen {
@@ -2402,7 +2452,7 @@ button:disabled {
   }
 
   .result-kicker {
-    font-size: 13px;
+    font-size: var(--type-label);
   }
 
   .result-hero h1 {
@@ -2425,20 +2475,20 @@ button:disabled {
   }
 
   .result-player-label {
-    font-size: 13px;
+    font-size: var(--type-label);
   }
 
   .result-player strong {
     margin-top: 9px;
-    font-size: 58px;
+    font-size: var(--type-score);
   }
 
   .result-player h2 {
-    font-size: 21px;
+    font-size: var(--type-section);
   }
 
   .result-vs {
-    font-size: 22px;
+    font-size: var(--type-title);
   }
 
   .result-stats-grid {
@@ -2452,12 +2502,12 @@ button:disabled {
   }
 
   .result-stats-grid span {
-    font-size: 13px;
+    font-size: var(--type-meta);
   }
 
   .result-stats-grid strong {
     margin-top: 6px;
-    font-size: 19px;
+    font-size: var(--type-body);
   }
 
   .result-section {
@@ -2466,33 +2516,33 @@ button:disabled {
   }
 
   .result-section-heading > span {
-    font-size: 11px;
+    font-size: var(--type-label);
   }
 
   .result-section-heading h2 {
     margin: 7px 0 18px;
-    font-size: 26px;
+    font-size: var(--type-title);
   }
 
   .knowledge-head,
   .knowledge-row {
     min-height: 46px;
     padding: 11px 16px;
-    font-size: 15px;
+    font-size: var(--type-meta);
   }
 
   .knowledge-head {
-    font-size: 13px;
+    font-size: var(--type-label);
   }
 
   .wrong-item b {
-    font-size: 15px;
+    font-size: var(--type-body);
   }
 
   .wrong-item p,
   .wrong-item small,
   .empty-review {
-    font-size: 13px;
+    font-size: var(--type-meta);
   }
 
   .result-actions {
@@ -2501,11 +2551,11 @@ button:disabled {
 
   .result-actions button {
     padding: 12px 18px;
-    font-size: 15px;
+    font-size: var(--type-meta);
   }
 
   .result-footnote {
-    font-size: 12px;
+    font-size: var(--type-label);
   }
 }
 
@@ -2533,12 +2583,12 @@ button:disabled {
   }
 
   .question-visual h2 {
-    font-size: clamp(18px, 2vw, 28px);
+    font-size: clamp(24px, calc(1.1vw + 13px), 34px);
   }
 
   .answer-option {
     padding: 7px;
-    font-size: 11px;
+    font-size: var(--type-option);
   }
 }
 
@@ -2576,7 +2626,7 @@ button:disabled {
   }
 
   .question-visual h2 {
-    font-size: clamp(17px, 1.8vw, 25px);
+    font-size: clamp(26px, calc(1.1vw + 15px), 34px);
   }
 
   .geometry-diagram {
@@ -2590,15 +2640,16 @@ button:disabled {
   }
 
   .player-identity h2 {
-    font-size: 15px;
+    font-size: var(--type-section);
   }
 
   .player-score strong {
-    font-size: 26px;
+    font-size: var(--type-score);
   }
 
   .answer-option {
     min-height: 45px;
+    font-size: var(--type-option);
   }
 
   .graph-options .answer-option {
@@ -2773,7 +2824,7 @@ button:disabled {
   }
 
   .question-visual h2 {
-    font-size: 21px;
+    font-size: var(--type-title);
   }
 
   .result-screen {
