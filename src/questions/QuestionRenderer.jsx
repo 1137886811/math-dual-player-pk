@@ -41,6 +41,7 @@ export function CoordinateGraph({ graph, label }) {
     <svg
       className="coordinate-graph"
       viewBox="0 0 260 170"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label={label ?? "一次函数坐标图"}
     >
@@ -63,24 +64,27 @@ export function CoordinateGraph({ graph, label }) {
 export function GeometryDiagram({ diagram }) {
   if (diagram.kind === "circle") {
     return (
-      <svg className="geometry-diagram" viewBox="0 0 300 180" role="img" aria-label="圆心角与圆周角示意图">
-        <circle cx="150" cy="90" r="62" />
-        <line x1="150" y1="90" x2="96" y2="60" />
-        <line x1="150" y1="90" x2="204" y2="60" />
-        <line x1="96" y1="60" x2="204" y2="60" />
-        <path d="M135 82 A18 18 0 0 1 165 82" />
-        <text x="143" y="108">O</text>
-        <text x="87" y="54">A</text>
-        <text x="207" y="54">B</text>
-        <text x="145" y="43">C</text>
-        <text x="127" y="76">{diagram.centralAngle ?? "?"}°</text>
+      <svg className="geometry-diagram" viewBox="60 0 180 175" preserveAspectRatio="xMidYMid meet" role="img" aria-label="圆心角与圆周角示意图">
+        <circle className="diagram-outline" cx="150" cy="90" r="75" />
+        <line x1="150" y1="90" x2="84" y2="55" />
+        <line x1="150" y1="90" x2="216" y2="55" />
+        <line x1="84" y1="55" x2="216" y2="55" />
+        <path d="M129 80 A25 25 0 0 1 171 80" />
+        <circle className="diagram-point" cx="150" cy="90" r="5" />
+        <circle className="diagram-point" cx="84" cy="55" r="5" />
+        <circle className="diagram-point" cx="216" cy="55" r="5" />
+        <text x="141" y="112">O</text>
+        <text x="73" y="45">A</text>
+        <text x="219" y="45">B</text>
+        <text x="145" y="30">C</text>
+        <text x="119" y="72">{diagram.centralAngle ?? "?"}°</text>
       </svg>
     );
   }
 
   if (diagram.kind === "parallel") {
     return (
-      <svg className="geometry-diagram" viewBox="0 0 300 160" role="img" aria-label="两条平行线与截线">
+      <svg className="geometry-diagram" viewBox="12 0 278 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="两条平行线与截线">
         <line x1="25" x2="275" y1="45" y2="45" />
         <line x1="25" x2="275" y1="115" y2="115" />
         <line x1="60" x2="245" y1="145" y2="15" />
@@ -93,8 +97,11 @@ export function GeometryDiagram({ diagram }) {
   }
 
   return (
-    <svg className="geometry-diagram" viewBox="0 0 300 180" role="img" aria-label="三角形内角图">
+    <svg className="geometry-diagram" viewBox="12 0 276 175" preserveAspectRatio="xMidYMid meet" role="img" aria-label="三角形内角图">
       <path d="M150 20 L35 150 L265 150 Z" />
+      <circle className="diagram-point" cx="150" cy="20" r="5" />
+      <circle className="diagram-point" cx="35" cy="150" r="5" />
+      <circle className="diagram-point" cx="265" cy="150" r="5" />
       <text x="143" y="15">A</text>
       <text x="20" y="166">B</text>
       <text x="270" y="166">C</text>
@@ -150,7 +157,7 @@ export function NumberLine({ min, max, step, value, onChange, disabled = true })
         if (event.key === "ArrowRight") moveBy(1);
       }}
     >
-      <svg viewBox={`0 0 ${width} 130`} onPointerDown={choose} role="img" aria-hidden={!disabled}>
+      <svg viewBox={`0 0 ${width} 130`} preserveAspectRatio="xMidYMid meet" onPointerDown={choose} role="img" aria-hidden={!disabled}>
         <line className="number-axis" x1={start} x2={end} y1="80" y2="80" />
         <path className="number-arrow" d="M20 80 l10 -6 M20 80 l10 6 M280 80 l-10 -6 M280 80 l-10 6" />
         <g className="number-ticks">{ticks}</g>
@@ -158,6 +165,18 @@ export function NumberLine({ min, max, step, value, onChange, disabled = true })
           <circle className="number-marker" cx={positionFor(value)} cy="80" r="9" />
         )}
       </svg>
+    </div>
+  );
+}
+
+function figureTypeClass(type) {
+  return String(type).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+}
+
+export function QuestionFigure({ type, importance = "core", children }) {
+  return (
+    <div className={`figure-area figure-area-${figureTypeClass(type)} figure-${importance}`} data-figure-type={type}>
+      {children}
     </div>
   );
 }
@@ -173,11 +192,19 @@ export function QuestionVisual({ question }) {
       </div>
       <h2>{question.prompt}</h2>
       {question.type === "numberLine" && (
-        <NumberLine min={question.min} max={question.max} step={question.step} />
+        <QuestionFigure type="numberLine">
+          <NumberLine min={question.min} max={question.max} step={question.step} />
+        </QuestionFigure>
       )}
-      {question.type === "geometry" && <GeometryDiagram diagram={question.diagram} />}
+      {question.type === "geometry" && (
+        <QuestionFigure type="geometry">
+          <GeometryDiagram diagram={question.diagram} />
+        </QuestionFigure>
+      )}
       {question.type === "graphChoice" && (
-        <div className="graph-preview-label">选择最符合题目函数关系的坐标图</div>
+        <QuestionFigure type="graphChoice" importance="supporting">
+          <div className="graph-preview-label">选择最符合题目函数关系的坐标图</div>
+        </QuestionFigure>
       )}
       {question.type === "errorFinding" && (
         <ol className="error-steps preview-steps">
@@ -340,14 +367,16 @@ export function QuestionControls({ question, answerRecord, onSubmit }) {
   }
   if (question.type === "graphChoice") {
     return (
-      <div className="graph-options">
-        {question.graphs.map((graph) => (
-          <ChoiceButton key={graph.id} selected={answerRecord?.answer === graph.id} disabled={disabled} onClick={() => onSubmit(graph.id)}>
-            <span className="option-letter">{graph.id.toUpperCase()}</span>
-            <CoordinateGraph graph={graph} label={`选项 ${graph.id.toUpperCase()} 坐标图`} />
-          </ChoiceButton>
-        ))}
-      </div>
+      <QuestionFigure type="graphChoice">
+        <div className="graph-options">
+          {question.graphs.map((graph) => (
+            <ChoiceButton key={graph.id} selected={answerRecord?.answer === graph.id} disabled={disabled} onClick={() => onSubmit(graph.id)}>
+              <span className="option-letter">{graph.id.toUpperCase()}</span>
+              <CoordinateGraph graph={graph} label={`选项 ${graph.id.toUpperCase()} 坐标图`} />
+            </ChoiceButton>
+          ))}
+        </div>
+      </QuestionFigure>
     );
   }
   if (question.type === "ordering") {

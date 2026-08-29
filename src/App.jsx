@@ -8,6 +8,7 @@ import PlayerPanel from "./components/PlayerPanel.jsx";
 import QuestionArena from "./components/QuestionArena.jsx";
 import RoundOverlay from "./components/RoundOverlay.jsx";
 import QuestionAudit from "./components/QuestionAudit.jsx";
+import QuestionFigureAudit from "./components/QuestionFigureAudit.jsx";
 import SetupScreen from "./components/SetupScreen.jsx";
 import "./styles.css";
 
@@ -54,8 +55,12 @@ export default function App() {
     dispatch({ type: "RETURN_SETUP", settings });
   };
 
-  if (new URLSearchParams(window.location.search).get("debug") === "questions") {
+  const debugMode = new URLSearchParams(window.location.search).get("debug");
+  if (debugMode === "questions") {
     return <QuestionAudit />;
+  }
+  if (debugMode === "figures") {
+    return <QuestionFigureAudit />;
   }
 
   if (game.phase === "SETUP") {
